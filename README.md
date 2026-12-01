@@ -54,15 +54,19 @@ It needs the compiler ([`ia-atmos/lang`][lang]) built in `../lang`
 It is for Linux on x86-64.
 
 ```
-make                                ;; fetches IUP, builds `atmos-iup`
-./atmos-iup exs/button-counter.atm
+make                                ;; fetches IUP
+../lang/atmos --env=./ exs/button-counter.atm
 ```
 
-`atmos-iup` is the compiler of Atmos dedicated to this environment: it
-includes `iup.atm` before every program and passes the flags of IUP to
-the C compiler. A program may also have `include "iup.atm"` and use
-the plain compiler, with the flags in `ATMOS_CFLAGS` and
-`ATMOS_LDFLAGS`.
+This directory is the environment, given to the compiler with `--env`:
+`env.atm` comes before the program, and `env.cfg` has what the build
+needs (the headers and the library of IUP). A program has no `include`
+of the environment. With another environment, as the network of
+[`env-uv`][uv], the two come in order, this one first:
+`--env=./ --env=../env-uv/`.
+
+`make atmos-iup` still builds a compiler dedicated to the environment,
+until the compiler drops them.
 
 IUP is not packaged in Ubuntu. `./get-iup.sh` fetches its official
 binaries for Linux, at a fixed version (3.32, for x86-64 and GTK 3),

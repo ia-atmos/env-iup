@@ -8,7 +8,7 @@ This guide builds a few small programs with the environment. The
 A program is run with the compiler of the environment:
 
 ```
-./atmos-iup exs/hello.atm
+../lang/atmos --env=./ exs/hello.atm
 ```
 
 The simplest one has no dialog, only the time:
@@ -198,7 +198,7 @@ A program is tested with no person, under a script of actions:
 
 ```
 IUP_ATM_SCRIPT="100:click:but;200:click:but;300:get:txt:VALUE;400:close:dlg" \
-    xvfb-run -a ./atmos-iup exs/7guis/counter.atm
+    xvfb-run -a ../lang/atmos --env=./ exs/7guis/counter.atm
 ```
 
 The controls that the script uses have a `HANDLENAME`. The time is

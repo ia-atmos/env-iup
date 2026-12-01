@@ -27,7 +27,7 @@ of these fourteen files and no more.
 Both versions are driven by the same script of actions (the test of the
 Atmos version, `tst/7guis-<task>.script`), and print the same trace:
 `study/run.sh` runs each C version under that script (with the test mode
-of `study/script.h`, a port of the one of `iup.atm`) and compares its
+of `study/script.h`, a port of the one of `env.atm`) and compares its
 trace with the expected output of the Atmos version. All seven are the
 same. The lines of the test mode in C (`IupSetHandle`, `study_script`)
 are not counted; in Atmos, they are attributes (`handlename`) in lines

@@ -1,6 +1,8 @@
 # API
 
-The environment is the file `iup.atm`, which declares the table `iup`
+The environment is the directory of this repository, given to the
+compiler with `--env` (`atmos --env=<dir>/ prog.atm`). Its file
+`env.atm` declares the table `iup`
 and runs the program inside the loop of [IUP][iup]. The binding is thin
 and generic: it has a few functions over the generic interface of IUP
 (`IupCreate`, `IupSetStrAttribute`, `IupGetAttribute`,
@@ -195,16 +197,17 @@ of that handle.
 
 ## Time and termination
 
-The environment registers itself with `atmos.env` when `iup.atm` is
-included, and the runtime drives it. As the primary environment (the
-first one included), its step waits in the loop of IUP, at most 10ms,
+The environment registers itself with `atmos.env` when `env.atm` comes
+before the program, and the runtime drives it. As the primary
+environment (the first `--env`), its step waits in the loop of IUP, at most 10ms,
 and gives the time to the program, so `await 1s` and
 `loop dt on :clock` work as usual. As a secondary environment, its step
 only processes what IUP has ready, and the time comes from the primary.
 
-Another environment may follow it in the same program, such as `uv.atm`
-of [`ia-atmos/env-uv`][uv] for the network (`exs/iup-net.atm`): its
-step runs after each step of IUP, so at most 10ms apart.
+Another environment may follow it in the same program, such as
+[`ia-atmos/env-uv`][uv] for the network (`exs/iup-net.atm`, with
+`--env=./ --env=../env-uv/`): its step runs after each step of IUP, so at
+most 10ms apart.
 
 The program terminates when its main chunk terminates, and not when
 the last dialog is closed: a program normally ends with a
@@ -212,8 +215,8 @@ the last dialog is closed: a program normally ends with a
 
 ## Tests in the program
 
-Under `-t` (`atmos-iup -t prog.atm`), the `test` blocks of the program
-run, and `iup.atm` knows it by a `test` block of its own, which sets a
+Under `-t` (`atmos --env=./ -t prog.atm`), the `test` blocks of the program
+run, and `env.atm` knows it by a `test` block of its own, which sets a
 flag of its C. Then a dialog is created and not shown (`iup.show` maps
 it, so its controls exist and their attributes work), and a popup is
 closed at once (`:popup` comes with no wait). The test drives the program
@@ -255,7 +258,7 @@ control is given by its `HANDLENAME`.
 
 ```
 IUP_ATM_SCRIPT="100:click:but;200:get:txt:VALUE;300:close:dlg" \
-    xvfb-run -a ./atmos-iup exs/button-counter.atm
+    xvfb-run -a ../lang/atmos --env=./ exs/button-counter.atm
 ```
 
 The clicks and the moves are real events of X, through the extension
