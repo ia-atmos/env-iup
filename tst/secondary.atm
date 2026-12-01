@@ -1,9 +1,8 @@
-;; IUP as a secondary environment: a primary written here registers
-;; first and gives the time (1ms of time at each of its steps); IUP only
-;; processes what it has ready, and gives no time. Built with the plain
-;; compiler and the `include` (see tst/run.sh).
+;; IUP as a secondary environment: the primary of `tst/primary/` is
+;; loaded first (`tst/secondary.env`) and gives the time (1ms at each of
+;; its steps); IUP only processes what it has ready, and gives no time.
 
-```:prelude
+```:prelude.c
 #include <time.h>
 static double tst_now (void) {          // real time, in milliseconds
     struct timespec ts;
@@ -12,20 +11,6 @@ static double tst_now (void) {          // real time, in milliseconds
 }
 ```
 
-var steps = 0
-atmos.env([
-    mode = [primary=true],
-    step = func (mode) {
-        set steps = steps + 1
-        emit `:number 1000 / A_CLOCK_US`          ;; 1ms
-        steps > 100000                          ;; a bound, never reached
-    },
-    quit = func () {
-        print("quit primary")
-    },
-])
-
-include "../iup.atm"
 
 pin but = iup.new(:button, [title="Count", handlename="but"])
 pin dlg = iup.new(:dialog, [title="Secondary", handlename="dlg", but])
