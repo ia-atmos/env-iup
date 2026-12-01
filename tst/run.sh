@@ -1,6 +1,6 @@
 #!/bin/sh
 # Runs the tests, with no screen: each one is a program under a script
-# of actions (the test mode of `iup.atm`), whose output is compared
+# of actions (the test mode of `env.atm`), whose output is compared
 # with what is expected.
 #
 #   tst/run.sh [name ...]
@@ -11,27 +11,26 @@
 #                                   `exs/7guis/x.atm`)
 #   tst/name.script                 the actions, one per line (optional)
 #   tst/name.out                    the expected output
+#   tst/name.env                    the environments, in order (optional;
+#                                   by default this one alone)
+#
+# Each program is built by the compiler of `../lang` (or `LANG_DIR`),
+# with its environments given by `--env` (this directory, and others
+# such as `tst/primary` or `../env-uv`). A test whose environment is
+# missing is skipped.
 #
 # A program with a `test` block at its top level is built with `-t`, and
 # its tests drive it (see `tst/unit.atm`).
-#
-# A program that calls `atmos.env` itself, before it includes `iup.atm`
-# (IUP as a secondary environment), is built with the plain compiler of
-# `../lang` (or `LANG_DIR`).
-#
-# A program that includes `uv.atm` (the network, `ia-atmos/env-uv`) is
-# built with `-luv`, and is skipped if there is no
-# `../env-uv` or no headers of libuv.
 #
 # Requires `xvfb-run`, and `import` and `compare` (ImageMagick) for the
 # screenshots, which go to `out/`. A screenshot with a reference in
 # `tst/shots/` must be identical to it, pixel by pixel; `UPDATE_SHOTS=1`
 # records the references. The animations and the blink of the caret of
-# GTK are off (`tst/gtk/`), so that the pixels are stable. With `ATMOS_ASAN=1`, the programs run under the
-# address sanitizer. GTK and the libraries under it leak on their own,
-# so a leak only fails a test if the stack of its allocation has a
-# function of the runtime of Atmos or of `iup.atm`; any other error of
-# the sanitizer always fails it.
+# GTK are off (`tst/gtk/`), so that the pixels are stable. With
+# `ATMOS_ASAN=1`, the programs run under the address sanitizer. GTK and
+# the libraries under it leak on their own, so a leak only fails a test
+# if the stack of its allocation has a function of the runtime of Atmos
+# or of `env.atm`; any other error of the sanitizer always fails it.
 
 cd "$(dirname "$(realpath "$0")")/.." || exit 1
 
@@ -41,7 +40,6 @@ fi
 
 mkdir -p out
 LANG_DIR=${LANG_DIR:-$(cd ../lang 2>/dev/null && pwd)}
-IUP=$PWD/iup
 pass=0
 fail=0
 for t in "$@"; do
@@ -53,32 +51,29 @@ for t in "$@"; do
         script=$(grep -v '^#' "tst/$t.script" | grep -v '^$' | paste -sd";" -)
     fi
     why=
-    # a program with the network of env-uv: its flags, or skip
-    flags=
-    libs=
-    if grep -q 'include ".*uv.atm"' "$prog"; then
-        if [ ! -f ../env-uv/uv.atm ] || [ ! -f /usr/include/uv.h ]; then
-            echo "SKIP $t    (needs ../env-uv and libuv with its headers)"
-            continue
+    # the environments, in order (`tst/name.env`, directories from the
+    # root of the repository), or this one alone
+    envs=.
+    [ -f "tst/$t.env" ] && envs=$(cat "tst/$t.env")
+    opts=
+    skip=
+    for d in $envs; do
+        if [ ! -f "$d/env.atm" ]; then
+            skip=$d
         fi
-        flags="-O1"
-        libs="-luv"
-    fi
-    # a program that registers an environment before it includes
-    # `iup.atm` (IUP as a secondary): the plain compiler and the include
-    cc=./atmos-iup
-    if grep -q '^atmos.env(' "$prog"; then
-        cc=$LANG_DIR/atmos
-        flags="${flags:-${ATMOS_CFLAGS:--O1}} -I$IUP/include"
-        libs="$libs -L$IUP -liup -Wl,-rpath,$IUP"
+        opts="$opts --env=$(cd "$d" 2>/dev/null && pwd)/"
+    done
+    if [ -n "$skip" ]; then
+        echo "SKIP $t    (needs the environment $skip)"
+        continue
     fi
     # a program with `test` blocks runs them (`-t`)
     opt=
     if grep -q '^test {' "$prog"; then
         opt=-t
     fi
-    if ! ATMOS_CFLAGS="${flags:-${ATMOS_CFLAGS:--O1}}" ATMOS_LDFLAGS="$libs" \
-            $cc $opt -o "out/$t.exe" "$prog" > "out/$t.log" 2>&1; then
+    if ! ATMOS_CFLAGS="${ATMOS_CFLAGS:--O1}" \
+            "$LANG_DIR/atmos" $opts $opt -o "out/$t.exe" "$prog" > "out/$t.log" 2>&1; then
         why="does not compile (see out/$t.log)"
     else
         XDG_CONFIG_HOME=$PWD/tst/gtk GTK_THEME=Adwaita LSAN_OPTIONS=exitcode=0 IUP_ATM_SCRIPT="$script" \
