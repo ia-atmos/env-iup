@@ -5,15 +5,10 @@
 ;; the time) and libuv as a secondary (it is stepped after each step of
 ;; IUP, at most 10ms apart).
 ;;
-;; It needs `uv.atm` of `ia-atmos/env-uv` beside this repository, and
-;; libuv with its headers:
+;; It needs `ia-atmos/env-uv` beside this repository, and libuv with its
+;; headers. The two environments come from outside, IUP first:
 ;;
-;;      ATMOS_CFLAGS="-I$PWD/iup/include" \
-;;      ATMOS_LDFLAGS="-L$PWD/iup -liup -Wl,-rpath,$PWD/iup -luv" \
-;;          ../lang/atmos exs/iup-net.atm
-
-include "../iup.atm"
-include "../../env-uv/uv.atm"
+;;      ../lang/atmos --env=./ --env=../env-uv/ exs/iup-net.atm
 
 ;; the server
 task Echo (s) {
