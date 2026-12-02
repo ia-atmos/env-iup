@@ -18,8 +18,13 @@ test {
     emit :action [h=but]
     emit :action [h=but]
     print("count", iup.get(txt, "VALUE"))
-    await 100ms                 ;; the time passes
-    print("100ms")
+    spawn {
+        await 100ms
+        print("100ms")
+    }
+    emit @:global (100ms)       ;; the time comes from the test
+    iup.test.shot("out/unit.png")
+    print("testing", iup.testing())
     pin menu = iup.new(:menu, [iup.new(:item, [title="x"])])
     iup.popup(menu)
     await :popup [h=menu]       ;; closed at once
