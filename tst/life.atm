@@ -3,8 +3,8 @@
 
 pin lbl = iup.new(:label, [title="in"])
 do {
-    pin dlg = iup.new(:dialog, [lbl])
-    iup.show(dlg)
+    pin inner = iup.new(:dialog, [lbl])
+    iup.show(inner)
     print(iup.get(lbl, "TITLE"))
 }                               ;; the dialog is destroyed here
 print(catch true { iup.get(lbl, "TITLE") })
