@@ -125,7 +125,7 @@ watching :close [h=dlg] {
             draw()
         }
     } with {
-        loop e on :motion [h=cnv] {
+        loop e on :mouse.motion [h=cnv] {
             val c = find(e.x, e.y)
             if c != over {
                 set over = c
@@ -133,16 +133,16 @@ watching :close [h=dlg] {
             }
         }
     } with {
-        loop e on :button [h=cnv] until e.press {
+        loop e on :mouse.button.dn [h=cnv] {
             val c = find(e.x, e.y)
             ifs {
-                (e.but == :left) && (c == nil) => {
+                (e.button == :left) && (c == nil) => {
                     val new = vector.insert(cs, [x=e.x, y=e.y, d=40])
                     set over = new
                     record(:new [c=new])
                     iup.update(cnv)
                 }
-                (e.but == :right) && (c != nil) => {
+                (e.button == :right) && (c != nil) => {
                     iup.popup(menu)
                     val x = await <:action [h=item] || :popup [h=menu]>
                     if x.tag == :action {
