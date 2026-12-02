@@ -3,7 +3,10 @@
 # of actions (the test mode of `env.atm`), whose output is compared
 # with what is expected.
 #
-#   tst/run.sh [name ...]
+#   tst/run.sh [--asan] [name ...]
+#
+# With no names, it fetches IUP if it is not there (`./get-iup.sh`) and
+# runs every test, plain and then with `--asan`.
 #
 # A test `name` is:
 #
@@ -27,15 +30,23 @@
 # `tst/shots/` must be identical to it, pixel by pixel; `UPDATE_SHOTS=1`
 # records the references. The animations and the blink of the caret of
 # GTK are off (`tst/gtk/`), so that the pixels are stable. With
-# `ATMOS_ASAN=1`, the programs run under the address sanitizer. GTK and
+# `--asan`, the programs run under the address sanitizer. GTK and
 # the libraries under it leak on their own, so a leak only fails a test
 # if the stack of its allocation has a function of the runtime of Atmos
 # or of `env.atm`; any other error of the sanitizer always fails it.
 
 cd "$(dirname "$(realpath "$0")")/.." || exit 1
 
+# no names: both runs
 if [ $# -eq 0 ]; then
-    set -- $(ls tst/*.out | sed 's|tst/||; s|\.out$||')
+    [ -f iup/libiup.so ] || ./get-iup.sh || exit 1
+    tst/run.sh $(ls tst/*.out | sed 's|tst/||; s|\.out$||') || exit 1
+    exec tst/run.sh --asan $(ls tst/*.out | sed 's|tst/||; s|\.out$||')
+fi
+debug=
+if [ "$1" = "--asan" ]; then
+    debug=--debug=asan
+    shift
 fi
 
 mkdir -p out
@@ -70,10 +81,10 @@ for t in "$@"; do
     # a program with `test` blocks runs them (`-t`)
     opt=
     if grep -q '^test {' "$prog"; then
-        opt=-t
+        opt=--test
     fi
-    if ! ATMOS_CFLAGS="${ATMOS_CFLAGS:--O1}" \
-            "$LANG_DIR/atmos" $opts $opt -o "out/$t.exe" "$prog" > "out/$t.log" 2>&1; then
+    if ! "$LANG_DIR/atmos" $opts $opt $debug --emit=exe:"out/$t.exe" "$prog" \
+            > "out/$t.log" 2>&1; then
         why="does not compile (see out/$t.log)"
     else
         XDG_CONFIG_HOME=$PWD/tst/gtk GTK_THEME=Adwaita LSAN_OPTIONS=exitcode=0 IUP_ATM_SCRIPT="$script" \
