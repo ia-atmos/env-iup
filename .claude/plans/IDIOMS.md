@@ -13,14 +13,14 @@ The loop does not wake for the events it would discard.
 
 ```
 ;; before
-loop e on :button [h=cnv] {
-    if e.press {
+loop e on :mouse.button.dn [h=cnv] {
+    if e.button == :left {
         <...>
     }
 }
 
 ;; after
-loop e on :button [h=cnv] until e.press {
+loop e on :mouse.button.dn [h=cnv] until (e.button == :left) {
     <...>
 }
 ```
@@ -31,7 +31,7 @@ the body. A predicate with more than one term goes in parentheses
 (#20):
 
 ```
-loop e on :button until (e.press && (e.but == :left) && e.status.double) {
+loop e on :mouse.button.dn until ((e.button == :left) && e.status.double) {
     <...>
 }
 ```
@@ -40,13 +40,13 @@ loop e on :button until (e.press && (e.but == :left) && e.status.double) {
 
 ```
 ;; before
-if (e.but == :left) && (c == nil) { <...> }
-if (e.but == :right) && (c != nil) { <...> }
+if (e.button == :left) && (c == nil) { <...> }
+if (e.button == :right) && (c != nil) { <...> }
 
 ;; after
 ifs {
-    (e.but == :left) && (c == nil)  => { <...> }
-    (e.but == :right) && (c != nil) => { <...> }
+    (e.button == :left) && (c == nil)  => { <...> }
+    (e.button == :right) && (c != nil) => { <...> }
 }
 ```
 
@@ -88,11 +88,14 @@ itself: a table of booleans, a tag.
 
 ;; after
 e.status.double
-(e.but == :left)
+(e.button == :left)
 ```
 
-The events have the names of the other environments: a key is
-`:key.dn [key,code]` and `:key.up`, as in env-sdl (#25).
+The events have the names of the other environments, as env-sdl: a key
+is `:key.dn [key,code]` and `:key.up` (#25); the mouse is
+`:mouse.button.dn [x,y,button]`, `:mouse.button.up`, and
+`:mouse.motion [x,y]` (#26). A press and a release are two tags, not a
+field `press`, so a loop that only wants presses names its tag.
 
 The same thing has one name everywhere: the buttons are `left`,
-`middle`, `right` both in `e.but` and in `e.status`.
+`middle`, `right` both in `e.button` and in `e.status`.

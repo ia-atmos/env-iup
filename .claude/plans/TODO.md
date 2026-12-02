@@ -36,6 +36,7 @@ below; the sections refer to it.
 | #23 | Excerpt: the id of a cell kept in an attribute of its control (`exs/7guis/cells.atm:177`) | closed: the author finds it ok; the C version does the same (`IupSetInt`/`IupGetInt` of `CELL`) |
 | #24 | The new protocol of environments (lang faefe2d, 9b93163, 4b3d349; `261202-envs-sleep-wake.md`): `env.atm` ends with its table, `sleep(dt)`/`wake` as a primary, `step()` with no mode, `quit` -> `finalize`, no loop under `-t` | open: to do at the turn of env-iup in the plan of include (atmos-envs) |
 | #25 | The tag of a key: `:key` here, `:key.dn`/`:key.up` in the graphical environments | closed: the author said align (2026-12-02); `:key.dn [h,key,code]` from `K_ANY` in any control, `:key.up` from `KEYPRESS_CB` (a canvas only) |
+| #26 | The events of the mouse with the names of env-sdl | closed: the author said align (2026-12-02); `:mouse.button.dn`/`.up [h,x,y,button,status]`, `:mouse.motion [h,x,y,status]` |
 
 ## A. Decisions waiting for the author
 
