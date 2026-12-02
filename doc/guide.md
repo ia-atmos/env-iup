@@ -137,7 +137,7 @@ task adjust (c) {
     iup.set(dlg, "ACTIVE", true)
 }
 
-loop e on :button [h=cnv] {
+loop e on :mouse.button.dn [h=cnv] {
     ...
     await adjust(c)                     ;; until the dialog closes
     ...
@@ -163,7 +163,7 @@ par {
         iup.draw(cnv, :end)
     }
 } with {
-    loop e on :button [h=cnv] until (e.press && (e.but == :left)) {
+    loop e on :mouse.button.dn [h=cnv] until (e.button == :left) {
         vector.insert(circles, [x=e.x, y=e.y, r=20])
         iup.update(cnv)
     }

@@ -95,8 +95,9 @@ callbacks (`study/`).
 | `:action [h]` | `ACTION` (a button was pressed, ...) |
 | `:value [h]` | `VALUECHANGED_CB` (a text was edited, ...) |
 | `:close [h]` | `CLOSE_CB` (a dialog was closed) |
-| `:button [h,but,press,x,y,status]` | `BUTTON_CB` (a button of the mouse on a canvas) |
-| `:motion [h,x,y,status]` | `MOTION_CB` (the mouse moved on a canvas) |
+| `:mouse.button.dn [h,x,y,button,status]` | `BUTTON_CB` (a button of the mouse pressed on a canvas) |
+| `:mouse.button.up [h,x,y,button,status]` | `BUTTON_CB` (released) |
+| `:mouse.motion [h,x,y,status]` | `MOTION_CB` (the mouse moved on a canvas) |
 | `:focus [h,focus]` | `GETFOCUS_CB` and `KILLFOCUS_CB` |
 | `:key.dn [h,key,code]` | `K_ANY` (a key pressed in a control) |
 | `:key.up [h,key,code]` | `KEYPRESS_CB` (a key released, on a canvas only) |

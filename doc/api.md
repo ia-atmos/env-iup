@@ -131,14 +131,15 @@ are set in every control that `iup.new` creates.
 | `:key.up [h,key,code]` | `KEYPRESS_CB` | A key was released; IUP only tells it for a canvas |
 | `:value [h]` | `VALUECHANGED_CB` | The user changed a text, a list, a slider |
 | `:close [h]` | `CLOSE_CB` | The user closed a dialog |
-| `:button [h,but,press,x,y,status]` | `BUTTON_CB` | A button of the mouse (`but` is `:left`, `:middle`, or `:right`) was pressed (`press` is `true`) or released on a canvas |
-| `:motion [h,x,y,status]` | `MOTION_CB` | The mouse moved on a canvas |
+| `:mouse.button.dn [h,x,y,button,status]` | `BUTTON_CB` | A button of the mouse (`button` is `:left`, `:middle`, or `:right`) was pressed on a canvas |
+| `:mouse.button.up [h,x,y,button,status]` | `BUTTON_CB` | The same, released |
+| `:mouse.motion [h,x,y,status]` | `MOTION_CB` | The mouse moved on a canvas |
 | `:focus [h,focus]` | `GETFOCUS_CB`, `KILLFOCUS_CB` | A control got or lost the focus of the keyboard |
 | `:popup [h]` | | A popup was closed |
 
 ```
 await :action [h=but]           ;; this button
-loop e on :button [h=cnv] {     ;; the mouse on this canvas
+loop e on :mouse.button.dn [h=cnv] {   ;; the mouse on this canvas
     print(e.x, e.y)
 }
 loop e on :focus {              ;; any control
@@ -152,8 +153,8 @@ for the keys that are down, `left`, `middle`, and `right` for the
 buttons that are down, and `double` for a double click:
 
 ```
-loop e on :button [h=cnv] {
-    if e.press && e.status.double {
+loop e on :mouse.button.dn [h=cnv] {
+    if e.status.double {
         ;; a double click
     }
 }
