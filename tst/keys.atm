@@ -1,19 +1,26 @@
-;; The keys of a control, what K_ANY returns, and the items of a list.
+;; The keys of a control and of a canvas, what K_ANY returns, and the
+;; items of a list.
 
 pin txt = iup.new(:text, [size=80, handlename="txt"])
+pin cnv = iup.new(:canvas, [rastersize="80x40", handlename="cnv"])
 pin lst = iup.new(:list, [size="80x40", handlename="lst"])
 iup.set(lst, "1", "one")
 iup.set(lst, "2", "two")
-pin dlg = iup.new(:dialog, [handlename="dlg", iup.new(:hbox, [txt, lst])])
+pin dlg = iup.new(:dialog, [handlename="dlg", iup.new(:hbox, [txt, lst, cnv])])
 iup.show(dlg)
 
 watching :close [h=dlg] {
     par {
-        loop e on :key [h=txt] {
-            print("key", e.code, e.char)
-            if e.char == "x" {
+        loop e on :key.dn [h=txt] {
+            print("dn", e.key, e.code)
+            if e.key == "x" {
                 iup.set(txt, "ATM_K_ANY", "IGNORE")     ;; the next keys are refused
             }
+        }
+    } with {
+        ;; a canvas also tells when a key is released
+        loop e on :key.up [h=cnv] {
+            print("up", e.key, e.code)
         }
     } with {
         loop e on :action [h=lst] {

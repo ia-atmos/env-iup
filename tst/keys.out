@@ -1,9 +1,10 @@
-key	97	a
-key	98	b
-key	65307	nil
-key	120	x
-key	99	c
+dn	a	97
+dn	b	98
+dn	ESC	65307
+dn	x	120
+dn	c	99
 txt.VALUE = abx
+up	CR	13
 item	1	one	true
 item	1	one	false
 item	2	two	true

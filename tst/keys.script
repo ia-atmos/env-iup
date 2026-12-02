@@ -4,6 +4,8 @@
 250:key:txt:x
 300:key:txt:c
 350:get:txt:VALUE
+360:click:cnv
+370:key:cnv:0xFF0D
 400:click:lst:20,8
 500:click:lst:20,25
 600:close:dlg
