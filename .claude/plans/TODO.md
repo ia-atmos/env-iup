@@ -35,7 +35,7 @@ below; the sections refer to it.
 | #22 | Excerpt: the two rules of the canvas of the circle drawer (`exs/7guis/circles.atm:136`) | closed: rewritten as the author suggested (2026-11-26), the press as a predicate of the loop (`until it.press`) and the exclusive cases in an `ifs` |
 | #23 | Excerpt: the id of a cell kept in an attribute of its control (`exs/7guis/cells.atm:177`) | closed: the author finds it ok; the C version does the same (`IupSetInt`/`IupGetInt` of `CELL`) |
 | #24 | The new protocol of environments (lang faefe2d, 9b93163, 4b3d349; `261202-envs-sleep-wake.md`): `env.atm` ends with its table, `sleep(dt)`/`wake` as a primary, `step()` with no mode, `quit` -> `finalize`, no loop under `-t` | open: to do at the turn of env-iup in the plan of include (atmos-envs) |
-| #25 | The tag of a key: `:key` here, `:key.dn`/`:key.up` in the graphical environments | open, waits for the author: recommended to align (`:key.dn`, and `:key.up` if IUP gives it) when #24 is done |
+| #25 | The tag of a key: `:key` here, `:key.dn`/`:key.up` in the graphical environments | closed: the author said align (2026-12-02); `:key.dn [h,key,code]` from `K_ANY` in any control, `:key.up` from `KEYPRESS_CB` (a canvas only) |
 
 ## A. Decisions waiting for the author
 

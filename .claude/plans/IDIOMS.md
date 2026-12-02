@@ -91,5 +91,8 @@ e.status.double
 (e.but == :left)
 ```
 
+The events have the names of the other environments: a key is
+`:key.dn [key,code]` and `:key.up`, as in env-sdl (#25).
+
 The same thing has one name everywhere: the buttons are `left`,
 `middle`, `right` both in `e.but` and in `e.status`.
