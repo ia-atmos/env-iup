@@ -217,15 +217,16 @@ the last dialog is closed: a program normally ends with a
 
 ## Tests in the program
 
-Under `-t` (`atmos --env=./ -t prog.atm`), the `test` blocks of the program
+Under `--test` (`atmos --env=./ --test prog.atm`), the `test` blocks of the program
 run, and `env.atm` knows it by a `test` block of its own, which sets a
 flag of its C. Then a dialog is created and not shown (`iup.show` maps
-it, so its controls exist and their attributes work), a popup is closed
-at once (`:popup` comes with no wait), and the environment gives no time:
-the test emits it (`emit @:global (100ms)`). The test drives the program
+it, so its controls exist and their attributes work), a popup is not
+shown, and the runtime runs no loop of the environment: the time and the
+events come from the test, as the time (`emit @:global (100ms)`) or the
+end of a popup (`emit :popup [h=menu]`). The test drives the program
 by emitting the events of IUP itself, with no script. What a test cannot
 emit is in `iup.test`: `iup.test.shot(path)` saves the screen.
-`iup.testing()` tells whether the program runs under `-t`.
+`iup.testing()` tells whether the program runs under `--test`.
 
 ```
 test {
