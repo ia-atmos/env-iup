@@ -25,10 +25,13 @@ test {
     emit @:global (100ms)       ;; the time comes from the test
     iup.test.shot("out/unit.png")
     print("testing", iup.testing())
-    pin menu = iup.new(:menu, [iup.new(:item, [title="x"])])
-    iup.popup(menu)
-    await :popup [h=menu]       ;; closed at once
-    print("popup closed")
+    val menu = iup.new(:menu, [iup.new(:item, [title="x"])])
+    iup.popup(menu)             ;; not shown under --test
+    spawn {
+        await :popup [h=menu]
+        print("popup closed")
+    }
+    emit :popup [h=menu]        ;; the test closes it
     return
 }
 print("not under -t")
