@@ -60,8 +60,8 @@ func update () {
     iup.set(t2, "ACTIVE", ret)
     iup.set(t1, "BGCOLOR", if d1 => "255 255 255" => "255 0 0")
     iup.set(t2, "BGCOLOR", if d2 || !ret => "255 255 255" => "255 0 0")
-    val ok = d1 && (!ret || (d2 && (d2 >= d1)))
-    iup.set(but, "ACTIVE", !!ok)        ;; a boolean: nil would reset it
+    val valid = d1 && (!ret || (d2 && (d2 >= d1)))
+    iup.set(but, "ACTIVE", !!valid)        ;; a boolean: nil would reset it
 }
 
 watching :close [h=dlg] {
