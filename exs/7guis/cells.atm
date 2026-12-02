@@ -87,41 +87,41 @@ func eval (src) {
             }
             set pos = pos + 1
             val c2, r2 = ref()
-            val ns = []
-            loop c in (c1, c2) {
-                loop r in (r1, r2) {
-                    vector.insert(ns, cell(string.char(65+c) ++ r))
+            val rng = []
+            loop col in (c1, c2) {
+                loop row in (r1, r2) {
+                    vector.insert(rng, cell(string.char(65+col) ++ row))
                 }
             }
-            return ns
+            return rng
         }
         val f = funcs@(word("abcdefghijklmnopqrstuvwxyz"))
         if (f == nil) || (peek() != "(") {
             throw :Formula
         }
-        val ns = []
+        val args = []
         loop {
             set pos = pos + 1               ;; the `(` or the `,`
             loop _,n in expr() {
-                vector.insert(ns, n)
+                vector.insert(args, n)
             }
             until peek() != ","
         }
-        if (peek() != ")") || (#ns < 2) {
+        if (peek() != ")") || (#args < 2) {
             throw :Formula
         }
         set pos = pos + 1
-        [f(ns)]
+        [f(args)]
     }
 
-    val ok, ns = catch :Formula {
-        val ns = expr()
-        if (#ns != 1) || (peek() != "") {
+    val ok, res = catch :Formula {
+        val vs = expr()
+        if (#vs != 1) || (peek() != "") {
             throw :Formula
         }
-        ns
+        vs
     }
-    return (if ok => ns@0 => "#ERR"), deps
+    return (if ok => res@0 => "#ERR"), deps
 }
 
 ;; Shows the value of a cell, unless the user is editing it.
