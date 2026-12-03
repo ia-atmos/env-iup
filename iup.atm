@@ -1,3 +1,0 @@
-;; Kept so that a program that includes the environment by its old name
-;; still works; the environment is `env.atm`, loaded with `--env`.
-include "env.atm"

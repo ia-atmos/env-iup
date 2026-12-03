@@ -1,5 +1,5 @@
 // The test mode of the C versions of the study: the same script of
-// actions as `iup.atm` (`IUP_ATM_SCRIPT`), so that both versions of a
+// actions as `env.atm` (`IUP_ATM_SCRIPT`), so that both versions of a
 // task run under the same script and print the same trace.
 //
 //      study_script(tick)  after the dialogs are shown: if the variable
@@ -9,7 +9,7 @@
 //      study_now()         the time in seconds: virtual under a script
 //
 // The actions: click, dclick, rclick, move, set, get, key, act, close,
-// shot, quit (see `iup.atm`). The clicks go through XTest.
+// shot, quit (see `env.atm`). The clicks go through XTest.
 
 #define _GNU_SOURCE
 #include <dlfcn.h>
