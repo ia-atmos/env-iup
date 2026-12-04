@@ -37,6 +37,7 @@ below; the sections refer to it.
 | #24 | The new protocol of environments (lang faefe2d, 9b93163, 4b3d349; `261202-envs-sleep-wake.md`): `env.atm` ends with its table, `sleep(dt)`/`wake` as a primary, `step()` with no mode, `quit` -> `finalize`, no loop under `-t` | open: done in the working tree (15/16 plain and asan, study 7/7), kept as `.claude/plans/24-sleep-wake.patch` (`git apply`), not in `env.atm`: `loop dt on :clock` with no timer gets no time in the new loop ("with no timer, no time is counted"), so the 7GUIs timer stops; the author decided (2026-12-03, atmos-envs#20): while an `await :clock` is pending, the next deadline of the runtime is 1 unit (or a nearer timer), and each wake emits the elapsed time as one dt; atmos-lang implements it; the commit waits for it on lang main |
 | #25 | The tag of a key: `:key` here, `:key.dn`/`:key.up` in the graphical environments | closed: the author said align (2026-12-02); `:key.dn [h,key,code]` from `K_ANY` in any control, `:key.up` from `KEYPRESS_CB` (a canvas only) |
 | #26 | The events of the mouse with the names of env-sdl | closed: the author said align (2026-12-02); `:mouse.button.dn`/`.up [h,x,y,button,status]`, `:mouse.motion [h,x,y,status]` |
+| #27 | Reference from the author (2026-12-04): "LIVE: 7GUIs Challenge with XState: Counter, Temperature Converter, Flight Booker" (keyframers 4.8), https://www.youtube.com/watch?v=-4YodxoOvek&list=PL_NafSplpnh4sEXGz1wXlq6nKRtiQ9d3p&index=3 | open, kept: 7GUIs with statecharts (XState), to compare with |
 
 ## A. Decisions waiting for the author
 
