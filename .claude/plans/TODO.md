@@ -38,7 +38,7 @@ below; the sections refer to it.
 | #25 | The tag of a key: `:key` here, `:key.dn`/`:key.up` in the graphical environments | closed: the author said align (2026-12-02); `:key.dn [h,key,code]` from `K_ANY` in any control, `:key.up` from `KEYPRESS_CB` (a canvas only) |
 | #26 | The events of the mouse with the names of env-sdl | closed: the author said align (2026-12-02); `:mouse.button.dn`/`.up [h,x,y,button,status]`, `:mouse.motion [h,x,y,status]` |
 | #27 | Reference from the author (2026-12-04): "LIVE: 7GUIs Challenge with XState: Counter, Temperature Converter, Flight Booker" (keyframers 4.8), https://www.youtube.com/watch?v=-4YodxoOvek&list=PL_NafSplpnh4sEXGz1wXlq6nKRtiQ9d3p&index=3 | open, kept: 7GUIs with statecharts (XState), to compare with |
-| #28 | The modifier keys as hierarchical tags (atmos-envs#21, the author, lang b3b3703b): `:Ctrl.Left/.Right`, `:Shift.*`, `:Alt.*`, `:Meta.*` | open: its own step after #24. IUP tells Left from Right for Ctrl, Shift, Alt (`K_LCTRL`..`K_RALT`); it has no code for Meta (the key gets no name). Here `key` is a string (`"LCTRL"`, `"a"`), not a tag: asked atmos-envs whether the other keys become tags too |
+| #28 | The keys as tags (atmos-envs#21, the author, lang b3b3703b, 0afef357): the modifiers `:Ctrl.Left/.Right`, `:Shift.*`, `:Alt.*`, `:Meta.*`; the other keys their names of IUP as tags (`:a`, `:F1`) | open: its own step after #24. IUP tells Left from Right for Ctrl, Shift, Alt; Meta/Super has no code of IUP: `key` nil, only `code`. Uses of `key` as a string: `tst/keys.atm` only (reported to atmos-envs) |
 
 ## A. Decisions waiting for the author
 
