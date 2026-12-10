@@ -43,6 +43,7 @@ below; the sections refer to it.
 | #30 | Excerpt, idiomatic: a formula awaits only the cells it reads, `await :cell -> filter \{ deps@(it.id) }` (`exs/7guis/cells.atm`) | sent to the author (2026-12-10) |
 | #31 | Excerpt, bad: the name of a function of a formula, a slice of the text, becomes a key: `if #name == 0 => nil => funcs@(to.tag(data.copy(name), true))` (`exs/7guis/cells.atm`) | closed: a mistake of the session, not tested: `to.tag` already takes a slice and gives `:` for "" (lang d6f5c269, atmos-lang via atmos); now `funcs@(to.tag(name, true))`. The author decided (2026-12-10, "Restringir", lang 0557e401): an empty name raises, so the test `#name == 0` stays |
 | #32 | The names of the keys, atmos-envs#23 (the author): only `key`, no `code`; meaning first, place second (`:1.Keypad`, `:Return.Keypad`) | done: `[h, char, key, raw]`, the common names of atmos-envs#23 (lang e1be3759); keypad always nil (IUP does not tell it apart); pushed with the word of atmos (2026-12-10) |
+| #33 | An intermittent failure of the suite: two single runs (2026-12-10, one plain, one asan) had 15/16, the test not recorded; 6 further runs passed | open: watch which test, from the next failure |
 
 ## A. Decisions waiting for the author
 
