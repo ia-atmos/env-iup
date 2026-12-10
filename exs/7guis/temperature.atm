@@ -3,6 +3,9 @@
 ;; them with a number, the other shows the conversion. A text that is
 ;; not a number changes nothing.
 
+import string
+import to
+
 pin tc = iup.new(:text, [size=50, handlename="c"])
 pin tf = iup.new(:text, [size=50, handlename="f"])
 pin dlg = iup.new(:dialog, [
@@ -20,14 +23,14 @@ iup.show(dlg)
 watching :close [h=dlg] {
     par {
         loop on :value [h=tc] {
-            val c = tonumber(iup.get(tc, "VALUE"))
+            val c = to.number(iup.get(tc, "VALUE"))
             if c {
                 iup.set(tf, "VALUE", string.format("%g", c*(9/5) + 32))
             }
         }
     } with {
         loop on :value [h=tf] {
-            val f = tonumber(iup.get(tf, "VALUE"))
+            val f = to.number(iup.get(tf, "VALUE"))
             if f {
                 iup.set(tc, "VALUE", string.format("%g", (f-32) * (5/9)))
             }

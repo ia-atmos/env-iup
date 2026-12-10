@@ -1,5 +1,7 @@
 ;; A button that counts its presses.
 
+import to
+
 pin txt = iup.new(:text,   [value=0, readonly=true, size=60])
 pin but = iup.new(:button, [title="Count", size=60, handlename="but"])
 pin dlg = iup.new(:dialog, [
@@ -13,7 +15,7 @@ iup.show(dlg)
 
 watching :close [h=dlg] {
     loop on :action [h=but] {
-        iup.set(txt, "VALUE", tonumber(iup.get(txt, "VALUE")) + 1)
+        iup.set(txt, "VALUE", to.number(iup.get(txt, "VALUE")) + 1)
         print("count", iup.get(txt, "VALUE"))
     }
 }

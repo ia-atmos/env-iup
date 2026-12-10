@@ -10,6 +10,8 @@
 ;;
 ;;      ../lang/atmos --env=./ --env=../env-uv/ exs/iup-net.atm
 
+import to
+
 ;; the server
 task Echo (s) {
     loop {
@@ -36,7 +38,7 @@ iup.show(dlg)
 watching :close [h=dlg] {
     par {
         loop on :action [h=but] {
-            iup.set(txt, "VALUE", tonumber(iup.get(txt, "VALUE")) + 1)
+            iup.set(txt, "VALUE", to.number(iup.get(txt, "VALUE")) + 1)
         }
     } with {
         pin c = await uv.tcp.connect(ip, port)

@@ -5,6 +5,11 @@
 ;; its diameter. Undo and redo walk the history of creations and
 ;; adjustments: an adjustment enters the history when its dialog closes.
 
+import math
+import string
+import to
+import vector
+
 pin cs = []             ;; the circles: [x, y, d]
 pin hist = []           ;; the history: :new [c] or :dia [c, old, new]
 var done = 0            ;; the entries of the history that are applied
@@ -68,7 +73,7 @@ func record (e) {
 
 ;; Applies or reverts an entry of the history.
 func apply (e, fwd) {
-    if e.tag == :new {
+    if e ?? :new {
         if fwd {
             vector.insert(cs, e.c)
         } else {
@@ -102,13 +107,13 @@ func draw () {
 ;; The dialog that adjusts the diameter of a circle, until it closes.
 task adjust (c) {
     val old = c.d
-    iup.set(lbl, "TITLE", "Adjust diameter of circle at (" ++ c.x ++ ", " ++ c.y ++ ").")
+    iup.set(lbl, "TITLE", string.format("Adjust diameter of circle at (%d, %d).", c.x, c.y))
     iup.set(sld, "VALUE", c.d)
     iup.set(dlg, "ACTIVE", false)       ;; the dialog holds the main one
     iup.show(adj)
     watching :close [h=adj] {
         loop on :value [h=sld] {
-            set c.d = math.floor(tonumber(iup.get(sld, "VALUE")))
+            set c.d = math.floor(to.number(iup.get(sld, "VALUE")))
             iup.update(cnv)
         }
     }
@@ -145,7 +150,7 @@ watching :close [h=dlg] {
                 (e.button == :right) && (c != nil) => {
                     iup.popup(menu)
                     val x = await <:action [h=item] || :popup [h=menu]>
-                    if x.tag == :action {
+                    if x ?? :action {
                         await adjust(c)
                     }
                 }

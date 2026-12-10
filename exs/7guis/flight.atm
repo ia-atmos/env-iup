@@ -5,13 +5,17 @@
 ;; button, and so does a return before the departure. A booking is
 ;; confirmed in a modal dialog.
 
+import math
+import to
+import vector
+
 ;; The date `dd.mm.yyyy` as a number that can be compared, or nil.
 func date (s) {
-    pin ps = string.split(s || "", ".")
+    pin ps = vector.slices(s || "", ".")
     if #ps != 3 {
         return nil
     }
-    val d, m, y = tonumber(ps@0), tonumber(ps@1), tonumber(ps@2)
+    val d, m, y = to.number(ps@0), to.number(ps@1), to.number(ps@2)
     if !(d && m && y) || (#(ps@2) != 4) {
         return nil
     }
@@ -54,7 +58,7 @@ iup.show(dlg)
 
 ;; Shows the constraints in the controls.
 func update () {
-    val ret = (iup.get(cmb, "VALUE") == "2")
+    val ret = (iup.get(cmb, "VALUE") ?? ("2"))
     val d1  = date(iup.get(t1, "VALUE"))
     val d2  = date(iup.get(t2, "VALUE"))
     iup.set(t2, "ACTIVE", ret)
@@ -73,7 +77,7 @@ watching :close [h=dlg] {
     } with {
         loop on :action [h=but] {
             val t = iup.get(t1, "VALUE")
-            if iup.get(cmb, "VALUE") == "2" {
+            if iup.get(cmb, "VALUE") ?? ("2") {
                 iup.set(msg, "TITLE", "You have booked a return flight on "
                     ++ t ++ " and " ++ iup.get(t2, "VALUE") ++ ".")
             } else {

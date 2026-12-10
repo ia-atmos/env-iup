@@ -3,6 +3,9 @@
 ;; create a name from the two fields, and update or delete the selected
 ;; one, and are only enabled when they apply.
 
+import to
+import vector
+
 pin db = [
     [name="Hans",  surname="Emil"],
     [name="Max",   surname="Mustermann"],
@@ -40,7 +43,7 @@ iup.show(dlg)
 
 ;; The index in `db` of the selected item, or nil.
 func selected () {
-    val i = tonumber(iup.get(lst, "VALUE")) || 0
+    val i = to.number(iup.get(lst, "VALUE")) || 0
     if i > 0 => shown@(i-1) => nil
 }
 
@@ -57,7 +60,7 @@ func refresh () {
     iup.set(lst, "REMOVEITEM", "ALL")
     vector.clear(shown)
     loop i,p in db {
-        if (#pre == 0) || (string.find(p.surname, pre) == 0) {
+        if (#pre == 0) || (vector.find(p.surname, pre) == 0) {
             iup.set(lst, "APPENDITEM", p.surname ++ ", " ++ p.name)
             vector.insert(shown, i)
         }

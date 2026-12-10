@@ -9,10 +9,21 @@
 ;; Each formula is a task: it computes its value, tells that it changed,
 ;; and awaits a change in a cell that it reads.
 
+import data
+import string
+import to
+import vector
+
 pin srcs = []           ;; id -> what the user typed
 pin vals = []           ;; id -> the value: a number, a text, or nil
 pin hs   = []           ;; id -> the control
 var focus = nil         ;; the id of the cell that is edited
+
+;; The id of a cell is a tag, `:B3`: its text names its control, and is
+;; the attribute `CELL` of the control.
+func cell_id (col, row) {
+    to.tag(string.format("%c%d", 65+col, row), true)
+}
 
 ;; The functions of the formulas, over a vector of numbers.
 pin funcs = [
@@ -24,35 +35,42 @@ pin funcs = [
     div  = func (ns) { ns@0 / ns@1 },
 ]
 
+;; The classes of the bytes of a formula.
+func digit (c) { (c != nil) && (c >= ('0')) && (c <= ('9')) }
+func upper (c) { (c != nil) && (c >= ('A')) && (c <= ('Z')) }
+func lower (c) { (c != nil) && (c >= ('a')) && (c <= ('z')) }
+func numeric (c) { digit(c) || (c == ('.')) }
+
 ;; Evaluates a formula: its value and the set of the cells that it reads.
 ;; Throws `:Formula` if it is not well formed.
 func eval (src) {
     var pos = 0
     val deps = []
 
+    ;; The next byte that is not a blank, or nil at the end.
     val func peek () {
         loop {
-            while string.sub(src, pos, pos) == " "
+            while src@pos == (' ')
             set pos = pos + 1
         }
-        if pos < #src => string.sub(src, pos, pos) => ""
+        src@pos
     }
 
-    ;; The longest prefix with the given characters.
-    val func word (chars) {
+    ;; The longest piece from here with the bytes of the given class.
+    val func word (class) {
         val ini = pos
         loop {
-            while (pos < #src) && (string.find(chars, string.sub(src, pos, pos)) != nil)
+            while class(src@pos)
             set pos = pos + 1
         }
-        string.sub(src, ini, pos-1)
+        src@(ini, pos)
     }
 
     ;; The number in a cell: an empty one is 0, and a text is an error.
     val func cell (id) {
         set deps@id = true
         val v = vals@id
-        if (v != nil) && (type(v) != "number") {
+        if (v != nil) && !(v ?? :number) {
             throw :Formula
         }
         v || 0
@@ -60,9 +78,12 @@ func eval (src) {
 
     ;; A cell, as its column and row.
     val func ref () {
-        peek()
-        val col = string.byte(word("ABCDEFGHIJKLMNOPQRSTUVWXYZ")) - 65
-        val row = tonumber(word("0123456789"))
+        if !upper(peek()) {
+            throw :Formula
+        }
+        val col = src@pos - ('A')
+        set pos = pos + 1
+        val row = to.number(word(digit))
         if (row == nil) || (row > 99) {
             throw :Formula
         }
@@ -72,31 +93,34 @@ func eval (src) {
     ;; An expression, as a vector of numbers.
     val func expr () {
         val c = peek()
-        if string.find("0123456789.-", c) != nil && (c != "") {
+        if numeric(c) || (c == ('-')) {
+            val ini = pos
             set pos = pos + 1
-            val n = tonumber(c ++ word("0123456789."))
+            word(numeric)
+            val n = to.number(src@(ini, pos))
             if n == nil {
                 throw :Formula
             }
             return [n]
         }
-        if string.find("ABCDEFGHIJKLMNOPQRSTUVWXYZ", c) != nil && (c != "") {
+        if upper(c) {
             val c1, r1 = ref()
-            if peek() != ":" {
-                return [cell(string.char(65+c1) ++ r1)]
+            if peek() != (':') {
+                return [cell(cell_id(c1, r1))]
             }
             set pos = pos + 1
             val c2, r2 = ref()
             val rng = []
-            loop col in (c1, c2) {
-                loop row in (r1, r2) {
-                    vector.insert(rng, cell(string.char(65+col) ++ row))
+            loop col in (c1, c2+1) {
+                loop row in (r1, r2+1) {
+                    vector.insert(rng, cell(cell_id(col, row)))
                 }
             }
             return rng
         }
-        val f = funcs@(word("abcdefghijklmnopqrstuvwxyz"))
-        if (f == nil) || (peek() != "(") {
+        val name = word(lower)
+        val f = if #name == 0 => nil => funcs@(to.tag(data.copy(name), true))
+        if (f == nil) || (peek() != ('(')) {
             throw :Formula
         }
         val args = []
@@ -105,9 +129,9 @@ func eval (src) {
             loop _,n in expr() {
                 vector.insert(args, n)
             }
-            until peek() != ","
+            until peek() != (',')
         }
-        if (peek() != ")") || (#args < 2) {
+        if (peek() != (')')) || (#args < 2) {
             throw :Formula
         }
         set pos = pos + 1
@@ -116,7 +140,7 @@ func eval (src) {
 
     val ok, res = catch :Formula {
         val vs = expr()
-        if (#vs != 1) || (peek() != "") {
+        if (#vs != 1) || (peek() != nil) {
             throw :Formula
         }
         vs
@@ -128,7 +152,7 @@ func eval (src) {
 func show (id) {
     if id != focus {
         val v = vals@id
-        iup.set(hs@id, "VALUE", if type(v) == "number" => string.format("%g", v) => (v || ""))
+        iup.set(hs@id, "VALUE", if v ?? :number => string.format("%g", v) => (v || ""))
     }
 }
 
@@ -139,19 +163,20 @@ task Formula (id, src) {
         set vals@id = v
         show(id)
         emit @:global :cell [id=id]
-        await :cell until deps@(it.id)
+        await :cell -> filter \{ deps@(it.id) }
     }
 }
 
 pin kids = [iup.new(:label, [title=""])]
 loop c in 26 {
-    vector.insert(kids, iup.new(:label, [title=string.char(65+c)]))
+    vector.insert(kids, iup.new(:label, [title=string.format("%c", 65+c)]))
 }
 loop r in 100 {
     vector.insert(kids, iup.new(:label, [title=r]))
     loop c in 26 {
-        val id = string.char(65+c) ++ r
-        set hs@id = iup.new(:text, [size=40, readonly=true, cell=id, handlename=id])
+        val id = cell_id(c, r)
+        val name = to.string(id, true)
+        set hs@id = iup.new(:text, [size=40, readonly=true, cell=name, handlename=name])
         vector.insert(kids, hs@id)
     }
 }
@@ -173,9 +198,10 @@ pin run = []            ;; id -> the task of its formula
 watching :close [h=dlg] {
     par {
         ;; a double click edits the formula of a cell
-        loop e on :mouse.button.dn until ((e.button == :left) && e.status.double) {
-            val id = iup.get(e.h, "CELL")
-            if id {
+        loop e on :mouse.button.dn -> filter \{ (it.button == :left) && it.status.double } {
+            val cell = iup.get(e.h, "CELL")
+            if cell {
+                val id = to.tag(cell, true)
                 set focus = id
                 iup.set(e.h, "READONLY", false)
                 iup.set(e.h, "VALUE", srcs@id || "")
@@ -184,21 +210,22 @@ watching :close [h=dlg] {
     } with {
         ;; the edition ends when the cell loses the focus
         loop e on :focus {
-            val id = iup.get(e.h, "CELL")
+            val cell = iup.get(e.h, "CELL")
+            val id = cell && to.tag(cell, true)
             if id && !e.focus && (id == focus) {
                 set focus = nil
                 iup.set(e.h, "READONLY", true)
                 val src = iup.get(e.h, "VALUE") || ""
-                if src != (srcs@id || "") {
+                if src !? (srcs@id || "") {
                     set srcs@id = src
                     if run@id != nil {
                         abort run@id
                         set run@id = nil
                     }
-                    if string.sub(src, 0, 0) == "=" {
-                        set run@id = spawn @ts Formula(id, string.sub(src, 1))
+                    if src@0 == ('=') {
+                        set run@id = spawn @ts Formula(id, data.copy(src@(1, #)))
                     } else {
-                        set vals@id = tonumber(src) || (if src == "" => nil => src)
+                        set vals@id = to.number(src) || (if #src == 0 => nil => src)
                         emit :cell [id=id]
                     }
                 }
