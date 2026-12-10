@@ -1,21 +1,21 @@
-From 17ae56ecc83b9e78479052162c21aaa7d370a899 Mon Sep 17 00:00:00 2001
+From 6ad636b0e5e9fe84007f6bc23b12a4b4397f5895 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 10 Dec 2026 20:57:58 +0000
-Subject: [PATCH] keys: char and key, the names common to the graphical
- environments (atmos-envs#23, lang 41d5c189); keypad always nil
+Subject: [PATCH] keys: char, key and raw, the names common to the graphical
+ environments (atmos-envs#23, lang e1be3759); keypad always nil
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_011eECoiJLW3LfTrKdHtNFvg
 ---
  README.md    |   4 +-
  doc/api.md   |   4 +-
- env.atm      | 139 ++++++++++++++++++++++++---------------------------
+ env.atm      | 143 +++++++++++++++++++++++++--------------------------
  tst/keys.atm |   6 +--
  tst/keys.out |  12 ++---
- 5 files changed, 78 insertions(+), 87 deletions(-)
+ 5 files changed, 82 insertions(+), 87 deletions(-)
 
 diff --git a/README.md b/README.md
-index a49d2bb..32d2466 100644
+index a49d2bb..a60223f 100644
 --- a/README.md
 +++ b/README.md
 @@ -98,8 +98,8 @@ callbacks (`study/`).
@@ -24,13 +24,13 @@ index a49d2bb..32d2466 100644
  | `:focus [h,focus]` | `GETFOCUS_CB` and `KILLFOCUS_CB` |
 -| `:key.dn [h,key]` | `K_ANY` (a key pressed in a control) |
 -| `:key.up [h,key]` | `KEYPRESS_CB` (a key released, on a canvas only) |
-+| `:key.dn [h,char,key]` | `K_ANY` (a key pressed in a control) |
-+| `:key.up [h,char,key]` | `KEYPRESS_CB` (a key released, on a canvas only) |
++| `:key.dn [h,char,key,raw]` | `K_ANY` (a key pressed in a control) |
++| `:key.up [h,char,key,raw]` | `KEYPRESS_CB` (a key released, on a canvas only) |
  | `:action [h,text,item,state]` | `ACTION` of a list (an item selected or unselected) |
  | `:popup [h]` | A popup was closed |
  
 diff --git a/doc/api.md b/doc/api.md
-index 074b1c7..ed7e839 100644
+index 074b1c7..6b52f00 100644
 --- a/doc/api.md
 +++ b/doc/api.md
 @@ -128,8 +128,8 @@ are set in every control that `iup.new` creates.
@@ -39,16 +39,16 @@ index 074b1c7..ed7e839 100644
  | `:action [h,text,item,state]` | `ACTION` of a list | An item (from 1, its `text` as bytes) was selected (`state` is `true`) or unselected |
 -| `:key.dn [h,key]` | `K_ANY` | A key was pressed in a control: its name as a plain tag, as env-pico names them: a letter or a digit is itself (`:a`, `:A`, `:1`); a modifier by kind and side (`:Ctrl.Left`, `:Shift.Right`, `:Alt.Left`); a symbol by the name of its SDL keycode (`:Plus`, `:Minus`, `:Space`); another key by the name of its code in IUP with no `K_` (`:ESC`, `:CR`, `:UP`, `:F1`); any other character `:U` and its hex code point (`:U00E9`); `nil` for Meta, which has no code in IUP. IUP does not tell the keypad apart: its keys come as the main ones (`:1`, or `:END` with NumLock off; `:CR`), never `.Keypad` (atmos-envs#23) |
 -| `:key.up [h,key]` | `KEYPRESS_CB` | A key was released; IUP only tells it for a canvas |
-+| `:key.dn [h,char,key]` | `K_ANY` | A key was pressed in a control, as in every graphical environment (atmos-envs#23): `char` is the byte of a printable ASCII key, in lowercase (`'a'`, `'1'`, `'+'`, `' '`), and `'\n'`, `'\t'` for Enter and Tab; `key` is the tag of a key with no char (`:Escape`, `:Backspace`, `:Delete`, `:Insert`, `:Home`, `:End`, `:Menu`, `:PrintScreen`, `:Pause`, `:Page.Up`, `:Arrow.Left`, `:Lock.Caps`, `:Function.1`, `:Ctrl.Left`, `:Shift.Right`, `:Alt.Left`), and of Enter, Space and Tab, which have both. `keypad` would be true for a key of the keypad, but IUP does not tell it apart: its keys come as the main ones, and `keypad` is always nil. A key that is not ASCII, and Meta, which has no code in IUP, have neither |
-+| `:key.up [h,char,key]` | `KEYPRESS_CB` | A key was released; IUP only tells it for a canvas |
++| `:key.dn [h,char,key,raw]` | `K_ANY` | A key was pressed in a control, as in every graphical environment (atmos-envs#23): `char` is the byte of a printable ASCII key, in lowercase (`'a'`, `'1'`, `'+'`, `' '`), and `'\n'`, `'\t'` for Enter and Tab; `key` is the tag of a key with no char (`:Escape`, `:Backspace`, `:Delete`, `:Insert`, `:Home`, `:End`, `:Menu`, `:PrintScreen`, `:Pause`, `:Page.Up`, `:Arrow.Left`, `:Lock.Caps`, `:Function.1`, `:Ctrl.Left`, `:Shift.Right`, `:Alt.Left`), and of Enter, Space and Tab, which have both. `keypad` would be true for a key of the keypad, but IUP does not tell it apart: its keys come as the main ones, and `keypad` is always nil. `raw` is the code of the key in IUP (`K_*` of `iupkey.h`, the keysym of X), with no bits of Shift, Ctrl, Alt: always set, and not portable. A key that is not ASCII has only `raw`; Meta has no code in IUP |
++| `:key.up [h,char,key,raw]` | `KEYPRESS_CB` | A key was released; IUP only tells it for a canvas |
  | `:value [h]` | `VALUECHANGED_CB` | The user changed a text, a list, a slider |
  | `:close [h]` | `CLOSE_CB` | The user closed a dialog |
  | `:mouse.button.dn [h,x,y,button,status]` | `BUTTON_CB` | A button of the mouse (`button` is `:left`, `:middle`, or `:right`) was pressed on a canvas |
 diff --git a/env.atm b/env.atm
-index 59c43d4..86d3f82 100644
+index 59c43d4..f7e416d 100644
 --- a/env.atm
 +++ b/env.atm
-@@ -45,12 +45,14 @@
+@@ -45,12 +45,15 @@
  ;; The `status` of an event of the mouse is a table of booleans: the keys
  ;; `shift`, `ctrl`, `alt`, and `sys` that are down, the buttons `left`,
  ;; `middle`, and `right` that are down, and `double` for a double click.
@@ -58,18 +58,19 @@ index 59c43d4..86d3f82 100644
 -;;                              `:CR`, `:UP`; the keypad comes as the main
 -;;                              keys, IUP does not tell it apart)
 -;;      :key.up [h,key]         `KEYPRESS_CB` (a key was released: IUP only
-+;;      :key.dn [h,char,key]    `K_ANY` (a key was pressed in a control:
++;;      :key.dn [h,char,key,raw] `K_ANY` (a key was pressed in a control:
 +;;                              `char`, the byte of a printable key in
 +;;                              lowercase, `'a'`; `key`, the tag of a key
 +;;                              with no char, `:Escape`, `:Arrow.Up`;
 +;;                              Enter, Space and Tab have both; the keypad
 +;;                              comes as the main keys, IUP does not tell
-+;;                              it apart, atmos-envs#23)
-+;;      :key.up [h,char,key]    `KEYPRESS_CB` (a key was released: IUP only
++;;                              it apart, atmos-envs#23; `raw`, the
++;;                              code of IUP, not portable)
++;;      :key.up [h,char,key,raw] `KEYPRESS_CB` (a key was released: IUP only
  ;;                              tells it for a canvas)
  ;;      :focus  [h,focus]       `GETFOCUS_CB` and `KILLFOCUS_CB` (a control
  ;;                              got or lost the focus of the keyboard)
-@@ -362,88 +364,77 @@ static int ati_cb_killfocus (Ihandle* h) {
+@@ -362,88 +365,80 @@ static int ati_cb_killfocus (Ihandle* h) {
      return ati_focus(h, 0, "KILLFOCUS_CB");
  }
  
@@ -111,7 +112,9 @@ index 59c43d4..86d3f82 100644
 +//    for Enter, Space and Tab, which have both; nil otherwise;
 +//  - `keypad`: true for a key of the keypad; IUP does not tell the keypad
 +//    apart (its keys come as the main ones), so it is always nil here.
-+// A key that is not ASCII has neither; IUP has no code for Meta.
++//  - `raw`: the code of the key in IUP (`K_*` of iupkey.h, the keysym of
++//    X), with no bits of Shift, Ctrl, Alt; always set, not portable.
++// A key that is not ASCII has only `raw`; IUP has no code for Meta.
 +static const char* ati_key_tag (int c) {
      switch (c) {
 -        case K_LCTRL:  return a_tagz("Ctrl.Left");
@@ -199,11 +202,12 @@ index 59c43d4..86d3f82 100644
 +    if (k != NULL) {
 +        ati_fld(evt, "key", a_tagz(k));
 +    }
++    ati_fld(evt, "raw", a_int(c));
      return evt;
  }
  
 -// A key pressed in any control (`K_ANY`): `:key.dn [h,key]`.
-+// A key pressed in any control (`K_ANY`): `:key.dn [h,char,key]`.
++// A key pressed in any control (`K_ANY`): `:key.dn [h,char,key,raw]`.
  static int ati_cb_key (Ihandle* h, int c) {
      int ret = ati_ret(h, "K_ANY");
      ati_fire(ati_key_evt("key.dn", h, c));
@@ -211,12 +215,12 @@ index 59c43d4..86d3f82 100644
  }
  
 -// A key released: `:key.up [h,key]`. IUP only tells it for a canvas
-+// A key released: `:key.up [h,char,key]`. IUP only tells it for a canvas
++// A key released: `:key.up [h,char,key,raw]`. IUP only tells it for a canvas
  // (`KEYPRESS_CB`, whose press is already `K_ANY`).
  static int ati_cb_keypress (Ihandle* h, int c, int press) {
      int ret = ati_ret(h, "KEYPRESS_CB");
 diff --git a/tst/keys.atm b/tst/keys.atm
-index 362e1d7..92abb78 100644
+index 362e1d7..775d372 100644
 --- a/tst/keys.atm
 +++ b/tst/keys.atm
 @@ -12,15 +12,15 @@ iup.show(dlg)
@@ -225,7 +229,7 @@ index 362e1d7..92abb78 100644
          loop e on :key.dn [h=txt] {
 -            print("dn", e.key)
 -            if e.key == :x {
-+            print("dn", e.char, e.key)
++            print("dn", e.char, e.key, e.raw)
 +            if e.char == ('x') {
                  iup.set(txt, "ATM_K_ANY", "IGNORE")     ;; the next keys are refused
              }
@@ -234,12 +238,12 @@ index 362e1d7..92abb78 100644
          ;; a canvas also tells when a key is released
          loop e on :key.up [h=cnv] {
 -            print("up", e.key)
-+            print("up", e.char, e.key)
++            print("up", e.char, e.key, e.raw)
          }
      } with {
          loop e on :action [h=lst] {
 diff --git a/tst/keys.out b/tst/keys.out
-index 6721206..2aa415a 100644
+index 6721206..ced0ace 100644
 --- a/tst/keys.out
 +++ b/tst/keys.out
 @@ -1,10 +1,10 @@
@@ -248,14 +252,14 @@ index 6721206..2aa415a 100644
 -dn	:ESC
 -dn	:x
 -dn	:c
-+dn	97	nil
-+dn	98	nil
-+dn	nil	:Escape
-+dn	120	nil
-+dn	99	nil
++dn	97	nil	97
++dn	98	nil	98
++dn	nil	:Escape	65307
++dn	120	nil	120
++dn	99	nil	99
  txt.VALUE = abx
 -up	:CR
-+up	10	:Enter
++up	10	:Enter	13
  item	1	one	true
  item	1	one	false
  item	2	two	true
