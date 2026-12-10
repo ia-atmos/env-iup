@@ -40,6 +40,8 @@ below; the sections refer to it.
 | #27 | Reference from the author (2026-12-04): "LIVE: 7GUIs Challenge with XState: Counter, Temperature Converter, Flight Booker" (keyframers 4.8), https://www.youtube.com/watch?v=-4YodxoOvek&list=PL_NafSplpnh4sEXGz1wXlq6nKRtiQ9d3p&index=3 | open, kept: 7GUIs with statecharts (XState), to compare with |
 | #28 | The keys as tags (atmos-envs#21, the author, lang b3b3703b, 0afef357): the modifiers `:Ctrl.Left/.Right`, `:Shift.*`, `:Alt.*`, `:Meta.*`; the other keys their names of IUP as tags (`:a`, `:F1`) | done (7fbd451): every key a tag; Meta has no code of IUP (`key` nil); `tst/keys.atm` changed |
 | #29 | The migration to lang main (atmos#207, the author: "migração direta") | done but `iup-net`: 15/16 plain and asan, study 7/7, screenshots identical. `iup-net` waits for env-uv on lang main (its `env.atm` does not compile: `import string`, the old protocol); `exs/iup-net.atm` not ported (it cannot be compiled to check) |
+| #30 | Excerpt, idiomatic: a formula awaits only the cells it reads, `await :cell -> filter \{ deps@(it.id) }` (`exs/7guis/cells.atm`) | sent to the author (2026-12-10) |
+| #31 | Excerpt, bad: the name of a function of a formula, a slice of the text, becomes a key: `if #name == 0 => nil => funcs@(to.tag(data.copy(name), true))` (`exs/7guis/cells.atm`) | sent to the author (2026-12-10): `to.tag` refuses a slice and an empty text; better if it took a slice (the language) |
 
 ## A. Decisions waiting for the author
 
