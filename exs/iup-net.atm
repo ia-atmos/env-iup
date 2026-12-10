@@ -1,9 +1,8 @@
 ;; The counter of `button-counter`, with the network in the same program:
 ;; each second, a client sends the count to an echo server and prints
-;; the answer. The GUI is of IUP and the network of libuv (`env-uv`): both
-;; register with `atmos.env`, IUP first as the primary (it waits and gives
-;; the time) and libuv as a secondary (it is stepped after each step of
-;; IUP, at most 10ms apart).
+;; the answer. The GUI is of IUP and the network of libuv (`env-uv`): IUP
+;; is the primary (it sleeps in its loop, and the runtime gives the time)
+;; and libuv a secondary (it is stepped after each sleep of IUP).
 ;;
 ;; It needs `ia-atmos/env-uv` beside this repository, and libuv with its
 ;; headers. The two environments come from outside, IUP first:
