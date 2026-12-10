@@ -128,7 +128,7 @@ are set in every control that `iup.new` creates.
 |-------|-----------------|-|
 | `:action [h]` | `ACTION` | A button was pressed, an item of a menu was chosen, a canvas must be drawn |
 | `:action [h,text,item,state]` | `ACTION` of a list | An item (from 1, its `text` as bytes) was selected (`state` is `true`) or unselected |
-| `:key.dn [h,key]` | `K_ANY` | A key was pressed in a control: its name as a tag (the character if it is printable, `:a`; a modifier by kind and side, `:Ctrl.Left`, `:Shift.Right`, `:Alt.Left`; else the name of its code in IUP with no `K_`, `:ESC`, `:CR`, `:UP`; `nil` for Meta, which has no code in IUP). IUP does not tell the keypad apart: its keys come as the main ones (`:1`, or `:END` with NumLock off; `:CR`), never `.Keypad` (atmos-envs#23) |
+| `:key.dn [h,key]` | `K_ANY` | A key was pressed in a control: its name as a plain tag, as env-pico names them: a letter or a digit is itself (`:a`, `:A`, `:1`); a modifier by kind and side (`:Ctrl.Left`, `:Shift.Right`, `:Alt.Left`); a symbol by the name of its SDL keycode (`:Plus`, `:Minus`, `:Space`); another key by the name of its code in IUP with no `K_` (`:ESC`, `:CR`, `:UP`, `:F1`); any other character `:U` and its hex code point (`:U00E9`); `nil` for Meta, which has no code in IUP. IUP does not tell the keypad apart: its keys come as the main ones (`:1`, or `:END` with NumLock off; `:CR`), never `.Keypad` (atmos-envs#23) |
 | `:key.up [h,key]` | `KEYPRESS_CB` | A key was released; IUP only tells it for a canvas |
 | `:value [h]` | `VALUECHANGED_CB` | The user changed a text, a list, a slider |
 | `:close [h]` | `CLOSE_CB` | The user closed a dialog |
