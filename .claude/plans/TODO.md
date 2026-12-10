@@ -34,17 +34,20 @@ below; the sections refer to it.
 | #21 | Excerpt, bad: `e.but == 1`, a bare number for the left button | closed: the author said yes (2026-11-26); `e.but` is a tag (`:left`, `:middle`, `:right`), and the buttons of `status` have the same names |
 | #22 | Excerpt: the two rules of the canvas of the circle drawer (`exs/7guis/circles.atm:136`) | closed: rewritten as the author suggested (2026-11-26), the press as a predicate of the loop (`until it.press`) and the exclusive cases in an `ifs` |
 | #23 | Excerpt: the id of a cell kept in an attribute of its control (`exs/7guis/cells.atm:177`) | closed: the author finds it ok; the C version does the same (`IupSetInt`/`IupGetInt` of `CELL`) |
-| #24 | The new protocol of environments (lang faefe2d, 9b93163, 4b3d349; `261202-envs-sleep-wake.md`): `env.atm` ends with its table, `sleep(dt)`/`wake` as a primary, `step()` with no mode, `quit` -> `finalize`, no loop under `-t` | open: done in the working tree (15/16 plain and asan, study 7/7), kept as `.claude/plans/24-sleep-wake.patch` (`git apply`), not in `env.atm`: `loop dt on :clock` with no timer gets no time in the new loop ("with no timer, no time is counted"), so the 7GUIs timer stops; the author decided (2026-12-03, atmos-envs#20): while an `await :clock` is pending, the next deadline of the runtime is 1 unit (or a nearer timer), and each wake emits the elapsed time as one dt; atmos-lang implements it; the commit waits for it on lang main |
+| #24 | The new protocol of environments (lang faefe2d, 9b93163, 4b3d349; `261202-envs-sleep-wake.md`): `env.atm` ends with its table, `sleep(dt)`/`wake` as a primary, `step()` with no mode, `quit` -> `finalize`, no loop under `-t` | done (7fbd451, atmos#207): `sleep` with a timer of dt, `wake` by `IupPostMessage`, `step.pre`, `finalize`; a tick gives the time in a popup; a pending `:clock` gets time from the runtime (atmos-envs#20) |
 | #25 | The tag of a key: `:key` here, `:key.dn`/`:key.up` in the graphical environments | closed: the author said align (2026-12-02); `:key.dn [h,key,code]` from `K_ANY` in any control, `:key.up` from `KEYPRESS_CB` (a canvas only) |
 | #26 | The events of the mouse with the names of env-sdl | closed: the author said align (2026-12-02); `:mouse.button.dn`/`.up [h,x,y,button,status]`, `:mouse.motion [h,x,y,status]` |
 | #27 | Reference from the author (2026-12-04): "LIVE: 7GUIs Challenge with XState: Counter, Temperature Converter, Flight Booker" (keyframers 4.8), https://www.youtube.com/watch?v=-4YodxoOvek&list=PL_NafSplpnh4sEXGz1wXlq6nKRtiQ9d3p&index=3 | open, kept: 7GUIs with statecharts (XState), to compare with |
-| #28 | The keys as tags (atmos-envs#21, the author, lang b3b3703b, 0afef357): the modifiers `:Ctrl.Left/.Right`, `:Shift.*`, `:Alt.*`, `:Meta.*`; the other keys their names of IUP as tags (`:a`, `:F1`) | open: its own step after #24. IUP tells Left from Right for Ctrl, Shift, Alt; Meta/Super has no code of IUP: `key` nil, only `code`. Uses of `key` as a string: `tst/keys.atm` only (reported to atmos-envs) |
+| #28 | The keys as tags (atmos-envs#21, the author, lang b3b3703b, 0afef357): the modifiers `:Ctrl.Left/.Right`, `:Shift.*`, `:Alt.*`, `:Meta.*`; the other keys their names of IUP as tags (`:a`, `:F1`) | done (7fbd451): every key a tag; Meta has no code of IUP (`key` nil); `tst/keys.atm` changed |
+| #29 | The migration to lang main (atmos#207, the author: "migração direta") | done but `iup-net`: 15/16 plain and asan, study 7/7, screenshots identical. `iup-net` waits for env-uv on lang main (its `env.atm` does not compile: `import string`, the old protocol); `exs/iup-net.atm` not ported (it cannot be compiled to check) |
 
 ## A. Decisions waiting for the author
 
 - (none)
 
 ## B. Work known and not done
+
+- #29: `iup-net`, after env-uv migrates.
 
 - #10: IUP 3.32 distributes binaries for Linux and Windows only; the
   readme says Linux on x86-64. Windows is not tried.
