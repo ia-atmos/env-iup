@@ -128,8 +128,8 @@ are set in every control that `iup.new` creates.
 |-------|-----------------|-|
 | `:action [h]` | `ACTION` | A button was pressed, an item of a menu was chosen, a canvas must be drawn |
 | `:action [h,text,item,state]` | `ACTION` of a list | An item (from 1, its `text` as bytes) was selected (`state` is `true`) or unselected |
-| `:key.dn [h,key,code]` | `K_ANY` | A key was pressed in a control: its name as a tag (the character if it is printable, `:a`; a modifier by kind and side, `:Ctrl.Left`, `:Shift.Right`, `:Alt.Left`; else the name of its code with no `K_`, `:ESC`, `:CR`, `:UP`; `nil` for Meta, which has no code in IUP), and its code in IUP (`K_*` of `iupkey.h`, the keysym of X) |
-| `:key.up [h,key,code]` | `KEYPRESS_CB` | A key was released; IUP only tells it for a canvas |
+| `:key.dn [h,key]` | `K_ANY` | A key was pressed in a control: its name as a tag (the character if it is printable, `:a`; a modifier by kind and side, `:Ctrl.Left`, `:Shift.Right`, `:Alt.Left`; else the name of its code in IUP with no `K_`, `:ESC`, `:CR`, `:UP`; `nil` for Meta, which has no code in IUP). IUP does not tell the keypad apart: its keys come as the main ones (`:1`, or `:END` with NumLock off; `:CR`), never `.Keypad` (atmos-envs#23) |
+| `:key.up [h,key]` | `KEYPRESS_CB` | A key was released; IUP only tells it for a canvas |
 | `:value [h]` | `VALUECHANGED_CB` | The user changed a text, a list, a slider |
 | `:close [h]` | `CLOSE_CB` | The user closed a dialog |
 | `:mouse.button.dn [h,x,y,button,status]` | `BUTTON_CB` | A button of the mouse (`button` is `:left`, `:middle`, or `:right`) was pressed on a canvas |
