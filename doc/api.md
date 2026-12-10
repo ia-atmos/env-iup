@@ -47,8 +47,8 @@ Errors: `invalid class`, `invalid attributes`, `invalid child`,
 Sets an attribute of a control. The name is that of IUP, in any case
 (`"title"` is `TITLE`). The value is:
 
-- a string, as it is;
-- a number, converted to a string;
+- text (bytes or a tag), as it is;
+- a number, converted to text;
 - a boolean: `"YES"` or `"NO"`;
 - `nil`: the attribute gets its default back.
 
@@ -61,8 +61,9 @@ have it takes it from its parent.
 
 ### `iup.get(h, name)`
 
-Reads an attribute of a control: a string, or `nil`. A number comes as
-a string: use `tonumber`.
+Reads an attribute of a control: new bytes, or `nil`. A number comes
+as text: use `to.number`. Text is compared by its content, with `??`:
+`iup.get(cmb, "VALUE") ?? ("2")`.
 
 ### `iup.show(h)`, `iup.hide(h)`
 
@@ -81,7 +82,7 @@ once: it is shown when the program ends its reaction, and the event
 ```
 iup.popup(menu)
 val e = await <:action [h=item] || :popup [h=menu]>
-if e.tag == :action {
+if e ?? :action {
     ;; the item was chosen
 }
 ```
@@ -126,8 +127,8 @@ are set in every control that `iup.new` creates.
 | Event | Callback of IUP | |
 |-------|-----------------|-|
 | `:action [h]` | `ACTION` | A button was pressed, an item of a menu was chosen, a canvas must be drawn |
-| `:action [h,text,item,state]` | `ACTION` of a list | An item (from 1) was selected (`state` is `true`) or unselected |
-| `:key.dn [h,key,code]` | `K_ANY` | A key was pressed in a control: its name (the character if it is printable, else the name of its code with no `K_`: `ESC`, `CR`, `UP`), and its code in IUP (`K_*` of `iupkey.h`, the keysym of X) |
+| `:action [h,text,item,state]` | `ACTION` of a list | An item (from 1, its `text` as bytes) was selected (`state` is `true`) or unselected |
+| `:key.dn [h,key,code]` | `K_ANY` | A key was pressed in a control: its name as a tag (the character if it is printable, `:a`; a modifier by kind and side, `:Ctrl.Left`, `:Shift.Right`, `:Alt.Left`; else the name of its code with no `K_`, `:ESC`, `:CR`, `:UP`; `nil` for Meta, which has no code in IUP), and its code in IUP (`K_*` of `iupkey.h`, the keysym of X) |
 | `:key.up [h,key,code]` | `KEYPRESS_CB` | A key was released; IUP only tells it for a canvas |
 | `:value [h]` | `VALUECHANGED_CB` | The user changed a text, a list, a slider |
 | `:close [h]` | `CLOSE_CB` | The user closed a dialog |
@@ -199,17 +200,21 @@ of that handle.
 
 ## Time and termination
 
-The environment registers itself with `atmos.env` when `env.atm` comes
-before the program, and the runtime drives it. As the primary
-environment (the first `--env`), its step waits in the loop of IUP, at most 10ms,
-and gives the time to the program, so `await 1s` and
-`loop dt on :clock` work as usual. As a secondary environment, its step
-only processes what IUP has ready, and the time comes from the primary.
+`env.atm` ends with the table of the environment, which the runtime
+drives (the protocol of the manual of Atmos, "Environments"). As the
+primary environment (the first `--env`), its `sleep(dt)` waits in the
+loop of IUP (`IupLoopStepWait`) up to the next timer of the program, or
+until input, or until its `wake` (`IupPostMessage`, from any thread);
+the runtime then emits the time that elapsed, so `await 1s` and
+`loop dt on :clock` work as usual. A callback of IUP emits its event at
+once. While a popup is open, it runs a loop of its own inside `sleep`,
+and a timer of the environment emits the time. As a secondary
+environment, only its `step.pre` runs, which processes what IUP has
+ready, with no wait, and the time comes from the primary.
 
 Another environment may follow it in the same program, such as
 [`ia-atmos/env-uv`][uv] for the network (`exs/iup-net.atm`, with
-`--env=./ --env=../env-uv/`): its step runs after each step of IUP, so at
-most 10ms apart.
+`--env=./ --env=../env-uv/`): its step runs after each sleep of IUP.
 
 The program terminates when its main chunk terminates, and not when
 the last dialog is closed: a program normally ends with a

@@ -7,6 +7,8 @@ A callback of a control becomes an event, so the logic of a dialog is
 written as a sequence in time:
 
 ```
+import to
+
 pin txt = iup.new(:text,   [value=0, readonly=true, size=60])
 pin but = iup.new(:button, [title="Count", size=60])
 pin dlg = iup.new(:dialog, [
@@ -19,7 +21,7 @@ iup.show(dlg)
 
 watching :close [h=dlg] {
     loop on :action [h=but] {
-        iup.set(txt, "VALUE", tonumber(iup.get(txt, "VALUE")) + 1)
+        iup.set(txt, "VALUE", to.number(iup.get(txt, "VALUE")) + 1)
     }
 }
 ```
@@ -81,7 +83,7 @@ callbacks (`study/`).
 |----------|-|
 | `iup.new(class, t)` | A control of the given class of IUP (`:button`, `:text`, `:hbox`, `:dialog`, ...). The named fields of `t` are its attributes, and the positional ones are its children |
 | `iup.set(h, name, v)` | Sets an attribute |
-| `iup.get(h, name)` | Reads an attribute, as a string or `nil` |
+| `iup.get(h, name)` | Reads an attribute, as bytes or `nil` |
 | `iup.show(h)`, `iup.hide(h)` | Shows or hides a dialog |
 | `iup.popup(h, x, y)` | Shows a menu or a dialog, and holds the other dialogs until it closes |
 | `iup.update(h)` | Asks a control to be drawn again |

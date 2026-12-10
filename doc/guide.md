@@ -1,7 +1,9 @@
 # Guide
 
 This guide builds a few small programs with the environment. The
-[API](api.md) has the details, and `exs/` has the complete programs.
+[API](api.md) has the details, and `exs/` has the complete programs,
+with the modules that they `import` (`to`, `string`, `math`, `vector`),
+which the excerpts here leave out.
 
 ## A program
 
@@ -70,14 +72,14 @@ the temperature converter, each field converts to the other:
 watching :close [h=dlg] {
     par {
         loop on :value [h=tc] {
-            val c = tonumber(iup.get(tc, "VALUE"))
+            val c = to.number(iup.get(tc, "VALUE"))
             if c {
                 iup.set(tf, "VALUE", string.format("%g", c*(9/5) + 32))
             }
         }
     } with {
         loop on :value [h=tf] {
-            val f = tonumber(iup.get(tf, "VALUE"))
+            val f = to.number(iup.get(tf, "VALUE"))
             if f {
                 iup.set(tc, "VALUE", string.format("%g", (f-32) * (5/9)))
             }
@@ -104,7 +106,7 @@ par {
     }
 } with {
     loop on :value [h=sld] {
-        set duration = tonumber(iup.get(sld, "VALUE")) * 1s
+        set duration = to.number(iup.get(sld, "VALUE")) * 1s
         show()
     }
 } with {
@@ -130,7 +132,7 @@ task adjust (c) {
     iup.show(adj)
     watching :close [h=adj] {
         loop on :value [h=sld] {
-            set c.d = math.floor(tonumber(iup.get(sld, "VALUE")))
+            set c.d = math.floor(to.number(iup.get(sld, "VALUE")))
             iup.update(cnv)
         }
     }
@@ -163,7 +165,7 @@ par {
         iup.draw(cnv, :end)
     }
 } with {
-    loop e on :mouse.button.dn [h=cnv] until (e.button == :left) {
+    loop e on :mouse.button.dn [h=cnv] -> filter \{ it.button == :left } {
         vector.insert(circles, [x=e.x, y=e.y, r=20])
         iup.update(cnv)
     }
@@ -179,11 +181,11 @@ reads:
 ```
 task Formula (id, src) {
     loop {
-        pin v, deps = eval(src)
+        val v, deps = eval(src)
         set vals@id = v
         show(id)
         emit @:global :cell [id=id]
-        await :cell until deps@(it.id)
+        await :cell -> filter \{ deps@(it.id) }
     }
 }
 ```
