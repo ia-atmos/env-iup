@@ -42,7 +42,7 @@ below; the sections refer to it.
 | #29 | The migration to lang main (atmos#207, the author: "migração direta") | done: 16/16 plain and asan (lang 7922b93, env-uv 4cc42d9), study 7/7, screenshots identical |
 | #30 | Excerpt, idiomatic: a formula awaits only the cells it reads, `await :cell -> filter \{ deps@(it.id) }` (`exs/7guis/cells.atm`) | sent to the author (2026-12-10) |
 | #31 | Excerpt, bad: the name of a function of a formula, a slice of the text, becomes a key: `if #name == 0 => nil => funcs@(to.tag(data.copy(name), true))` (`exs/7guis/cells.atm`) | closed: a mistake of the session, not tested: `to.tag` already takes a slice and gives `:` for "" (lang d6f5c269, atmos-lang via atmos); now `funcs@(to.tag(name, true))`. The author decided (2026-12-10, "Restringir", lang 0557e401): an empty name raises, so the test `#name == 0` stays |
-| #32 | The names of the keys, atmos-envs#23 (the author): only `key`, no `code`; meaning first, place second (`:1.Keypad`, `:Return.Keypad`) | waiting for atmos-envs (2026-12-10): IUP does not tell the keypad apart (no `K_KP_*`; its GTK driver maps them to the main codes: KP_1 -> `:END`, KP_Enter -> `:CR`); asked whether to drop `code` and whether to rename the names of IUP (`:CR` -> `:Return`). Nothing changed; no push before the word of atmos |
+| #32 | The names of the keys, atmos-envs#23 (the author): only `key`, no `code`; meaning first, place second (`:1.Keypad`, `:Return.Keypad`) | `code` dropped (atmos: go, 2026-12-10); the keypad as the main keys, documented. Open: whether the names of IUP (`:CR`, `:"+"`) become the common ones (`:Return`, `:Plus`), asked atmos-envs |
 
 ## A. Decisions waiting for the author
 
