@@ -1,10 +1,10 @@
-dn	:a
-dn	:b
-dn	:ESC
-dn	:x
-dn	:c
+dn	97	nil	97
+dn	98	nil	98
+dn	nil	:Escape	65307
+dn	120	nil	120
+dn	99	nil	99
 txt.VALUE = abx
-up	:CR
+up	10	:Enter	13
 item	1	one	true
 item	1	one	false
 item	2	two	true

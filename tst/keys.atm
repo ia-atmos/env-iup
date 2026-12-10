@@ -12,15 +12,15 @@ iup.show(dlg)
 watching :close [h=dlg] {
     par {
         loop e on :key.dn [h=txt] {
-            print("dn", e.key)
-            if e.key == :x {
+            print("dn", e.char, e.key, e.raw)
+            if e.char == ('x') {
                 iup.set(txt, "ATM_K_ANY", "IGNORE")     ;; the next keys are refused
             }
         }
     } with {
         ;; a canvas also tells when a key is released
         loop e on :key.up [h=cnv] {
-            print("up", e.key)
+            print("up", e.char, e.key, e.raw)
         }
     } with {
         loop e on :action [h=lst] {
