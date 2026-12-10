@@ -19,5 +19,5 @@ do {
 pin dlg = iup.new(:dialog, [iup.new(:button, [title="b", handlename="b"])])
 iup.show(dlg)
 val e = await :action
-print(e.tag, iup.get(e.h, "TITLE"))
+print(tag(e), iup.get(e.h, "TITLE"))
 print("ok")

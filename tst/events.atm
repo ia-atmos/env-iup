@@ -7,7 +7,7 @@ iup.show(dlg)
 
 ;; a value set by the user
 val e1 = await :value
-print(e1.tag, e1.h == txt, iup.get(txt, "VALUE"))
+print(tag(e1), e1.h == txt, iup.get(txt, "VALUE"))
 
 ;; the events carry the handle the program holds
 par :any {

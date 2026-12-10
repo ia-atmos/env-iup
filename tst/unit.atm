@@ -1,6 +1,8 @@
 ;; Under `-t`, a `test` block drives the program by emitting the events of
 ;; IUP itself: no dialog is shown, no script is needed.
 
+import to
+
 pin txt = iup.new(:text,   [value=0, handlename="txt"])
 pin but = iup.new(:button, [title="Count", handlename="but"])
 pin dlg = iup.new(:dialog, [iup.new(:hbox, [txt, but])])
@@ -8,7 +10,7 @@ pin dlg = iup.new(:dialog, [iup.new(:hbox, [txt, but])])
 task Counter () {
     iup.show(dlg)
     loop on :action [h=but] {
-        iup.set(txt, "VALUE", tonumber(iup.get(txt, "VALUE")) + 1)
+        iup.set(txt, "VALUE", to.number(iup.get(txt, "VALUE")) + 1)
     }
 }
 

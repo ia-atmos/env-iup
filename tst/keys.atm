@@ -13,7 +13,7 @@ watching :close [h=dlg] {
     par {
         loop e on :key.dn [h=txt] {
             print("dn", e.key, e.code)
-            if e.key == "x" {
+            if e.key == :x {
                 iup.set(txt, "ATM_K_ANY", "IGNORE")     ;; the next keys are refused
             }
         }

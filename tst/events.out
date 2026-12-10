@@ -1,4 +1,4 @@
-value	true	hello
+:value	true	hello
 action
 close 1	YES
 close 2	YES
