@@ -22,7 +22,7 @@ var focus = nil         ;; the id of the cell that is edited
 ;; The id of a cell is a tag, `:B3`: its text names its control, and is
 ;; the attribute `CELL` of the control.
 func cell_id (col, row) {
-    to.tag(string.format("%c%d", 65+col, row), true)
+    to.tag(string.format("%c%d", 65+col, row), :name)
 }
 
 ;; The functions of the formulas, over a vector of numbers.
@@ -119,7 +119,7 @@ func eval (src) {
             return rng
         }
         val name = word(lower)
-        val f = if #name == 0 => nil => funcs@(to.tag(name, true))
+        val f = if #name == 0 => nil => funcs@(to.tag(name, :name))
         if (f == nil) || (peek() != ('(')) {
             throw :Formula
         }
@@ -201,7 +201,7 @@ watching :close [h=dlg] {
         loop e on :mouse.button.dn -> filter \{ (it.button == :left) && it.status.double } {
             val cell = iup.get(e.h, "CELL")
             if cell {
-                val id = to.tag(cell, true)
+                val id = to.tag(cell, :name)
                 set focus = id
                 iup.set(e.h, "READONLY", false)
                 iup.set(e.h, "VALUE", srcs@id || "")
@@ -211,7 +211,7 @@ watching :close [h=dlg] {
         ;; the edition ends when the cell loses the focus
         loop e on :focus {
             val cell = iup.get(e.h, "CELL")
-            val id = cell && to.tag(cell, true)
+            val id = cell && to.tag(cell, :name)
             if id && !e.focus && (id == focus) {
                 set focus = nil
                 iup.set(e.h, "READONLY", true)
