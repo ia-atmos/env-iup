@@ -74,14 +74,14 @@ watching :close [h=dlg] {
         loop on :value [h=tc] {
             val c = to.number(iup.get(tc, "VALUE"))
             if c {
-                iup.set(tf, "VALUE", string.format("%g", c*(9/5) + 32))
+                iup.set(tf, "VALUE", to.stringf("%g", c*(9/5) + 32))
             }
         }
     } with {
         loop on :value [h=tf] {
             val f = to.number(iup.get(tf, "VALUE"))
             if f {
-                iup.set(tc, "VALUE", string.format("%g", (f-32) * (5/9)))
+                iup.set(tc, "VALUE", to.stringf("%g", (f-32) * (5/9)))
             }
         }
     }

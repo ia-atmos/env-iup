@@ -6,7 +6,6 @@
 ;; adjustments: an adjustment enters the history when its dialog closes.
 
 import math
-import string
 import to
 import vector
 
@@ -107,7 +106,7 @@ func draw () {
 ;; The dialog that adjusts the diameter of a circle, until it closes.
 task adjust (c) {
     val old = c.d
-    iup.set(lbl, "TITLE", string.format("Adjust diameter of circle at (%d, %d).", c.x, c.y))
+    iup.set(lbl, "TITLE", to.stringf("Adjust diameter of circle at (%d, %d).", c.x, c.y))
     iup.set(sld, "VALUE", c.d)
     iup.set(dlg, "ACTIVE", false)       ;; the dialog holds the main one
     iup.show(adj)

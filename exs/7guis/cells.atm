@@ -10,7 +10,6 @@
 ;; and awaits a change in a cell that it reads.
 
 import data
-import string
 import to
 import vector
 
@@ -22,7 +21,7 @@ var focus = nil         ;; the id of the cell that is edited
 ;; The id of a cell is a tag, `:B3`: its text names its control, and is
 ;; the attribute `CELL` of the control.
 func cell_id (col, row) {
-    to.tag(string.format("%c%d", 65+col, row), :name)
+    to.tag(to.stringf("%c%d", 65+col, row), :name)
 }
 
 ;; The functions of the formulas, over a vector of numbers.
@@ -152,7 +151,7 @@ func eval (src) {
 func show (id) {
     if id != focus {
         val v = vals@id
-        iup.set(hs@id, "VALUE", if v ?? :number => string.format("%g", v) => (v || ""))
+        iup.set(hs@id, "VALUE", if v ?? :number => to.stringf("%g", v) => (v || ""))
     }
 }
 
@@ -169,7 +168,7 @@ task Formula (id, src) {
 
 pin kids = [iup.new(:label, [title=""])]
 loop c in 26 {
-    vector.insert(kids, iup.new(:label, [title=string.format("%c", 65+c)]))
+    vector.insert(kids, iup.new(:label, [title=to.stringf("%c", 65+c)]))
 }
 loop r in 100 {
     vector.insert(kids, iup.new(:label, [title=r]))

@@ -4,7 +4,6 @@
 ;; duration, and goes on at once if the duration grows.
 
 import math
-import string
 import to
 
 pin bar = iup.new(:progressbar, [min=0, max=1, size=120, handlename="bar"])
@@ -29,7 +28,7 @@ var elapsed  = 0        ;; both in microseconds
 var duration = 15s
 
 func show () {
-    iup.set(lbl, "TITLE", string.format("%.1fs", elapsed/1s))
+    iup.set(lbl, "TITLE", to.stringf("%.1fs", elapsed/1s))
     iup.set(bar, "VALUE", if duration > 0 => elapsed/duration => 1)
 }
 
