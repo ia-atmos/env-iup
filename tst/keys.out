@@ -1,8 +1,8 @@
-dn	97	nil	97
-dn	98	nil	98
+dn	97	97	97
+dn	98	98	98
 dn	nil	:Escape	65307
-dn	120	nil	120
-dn	99	nil	99
+dn	120	120	120
+dn	99	99	99
 txt.VALUE = abx
 up	10	:Enter	13
 item	1	one	true
