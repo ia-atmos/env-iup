@@ -73,14 +73,14 @@ func fields () {
     [name = iup.get(tnam, "VALUE") || "", surname = iup.get(tsur, "VALUE") || ""]
 }
 
-watching :close [h=dlg] {
+watching @dlg :close {
     refresh()
     par {
-        loop on :value [h=flt] {
+        loop on @flt :value {
             refresh()
         }
     } with {
-        loop on :value [h=lst] {
+        loop on @lst :value {
             val i = selected()
             if i != nil {
                 iup.set(tnam, "VALUE", db@i.name)
@@ -89,12 +89,12 @@ watching :close [h=dlg] {
             buttons()
         }
     } with {
-        loop on :action [h=bcre] {
+        loop on @bcre :action {
             vector.insert(db, fields())
             refresh()
         }
     } with {
-        loop on :action [h=bupd] {
+        loop on @bupd :action {
             val i = selected()
             if i != nil {
                 set db@i = fields()
@@ -102,7 +102,7 @@ watching :close [h=dlg] {
             }
         }
     } with {
-        loop on :action [h=bdel] {
+        loop on @bdel :action {
             val i = selected()
             if i != nil {
                 vector.remove(db, i)

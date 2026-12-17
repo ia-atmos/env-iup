@@ -19,16 +19,16 @@ pin dlg = iup.new(:dialog, [
 ])
 iup.show(dlg)
 
-watching :close [h=dlg] {
+watching @dlg :close {
     par {
-        loop on :value [h=tc] {
+        loop on @tc :value {
             val c = to.number(iup.get(tc, "VALUE"))
             if c {
                 iup.set(tf, "VALUE", to.stringf("%g", c*(9/5) + 32))
             }
         }
     } with {
-        loop on :value [h=tf] {
+        loop on @tf :value {
             val f = to.number(iup.get(tf, "VALUE"))
             if f {
                 iup.set(tc, "VALUE", to.stringf("%g", (f-32) * (5/9)))

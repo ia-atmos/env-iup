@@ -68,14 +68,14 @@ func update () {
     iup.set(but, "ACTIVE", !!valid)        ;; a boolean: nil would reset it
 }
 
-watching :close [h=dlg] {
+watching @dlg :close {
     update()
     par {
-        loop on :value {
+        loop on <@cmb :value || @t1 :value || @t2 :value> {
             update()
         }
     } with {
-        loop on :action [h=but] {
+        loop on @but :action {
             val t = iup.get(t1, "VALUE")
             if iup.get(cmb, "VALUE") ?? ("2") {
                 iup.set(msg, "TITLE", "You have booked a return flight on "
@@ -85,8 +85,8 @@ watching :close [h=dlg] {
                     ++ t ++ ".")
             }
             iup.popup(box)              ;; holds the main dialog
-            watching :popup [h=box] {
-                await :action [h=ok]
+            watching @box :popup {
+                await @ok :action
                 iup.hide(box)
                 await false
             }

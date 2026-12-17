@@ -32,7 +32,7 @@ func show () {
     iup.set(bar, "VALUE", if duration > 0 => elapsed/duration => 1)
 }
 
-watching :close [h=dlg] {
+watching @dlg :close {
     par {
         loop dt on :clock {
             if elapsed < duration {
@@ -41,12 +41,12 @@ watching :close [h=dlg] {
             }
         }
     } with {
-        loop on :value [h=sld] {
+        loop on @sld :value {
             set duration = to.number(iup.get(sld, "VALUE")) * 1s
             show()
         }
     } with {
-        loop on :action [h=rst] {
+        loop on @rst :action {
             set elapsed = 0
             show()
         }

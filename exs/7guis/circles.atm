@@ -110,8 +110,8 @@ task adjust (c) {
     iup.set(sld, "VALUE", c.d)
     iup.set(dlg, "ACTIVE", false)       ;; the dialog holds the main one
     iup.show(adj)
-    watching :close [h=adj] {
-        loop on :value [h=sld] {
+    watching @adj :close {
+        loop on @sld :value {
             set c.d = math.floor(to.number(iup.get(sld, "VALUE")))
             iup.update(cnv)
         }
@@ -122,14 +122,14 @@ task adjust (c) {
     }
 }
 
-watching :close [h=dlg] {
+watching @dlg :close {
     buttons()
     par {
-        loop on :action [h=cnv] {
+        loop on @cnv :action {
             draw()
         }
     } with {
-        loop e on :mouse.motion [h=cnv] {
+        loop e on @cnv :mouse.motion {
             val c = find(e.x, e.y)
             if c != over {
                 set over = c
@@ -137,7 +137,7 @@ watching :close [h=dlg] {
             }
         }
     } with {
-        loop e on :mouse.button.dn [h=cnv] {
+        loop e on @cnv :mouse.button.dn {
             val c = find(e.x, e.y)
             ifs {
                 (e.button == :left) && (c == nil) => {
@@ -148,7 +148,7 @@ watching :close [h=dlg] {
                 }
                 (e.button == :right) && (c != nil) => {
                     iup.popup(menu)
-                    val x = await <:action [h=item] || :popup [h=menu]>
+                    val x = await <@item :action || @menu :popup>
                     if x ?? :action {
                         await adjust(c)
                     }
@@ -156,14 +156,14 @@ watching :close [h=dlg] {
             }
         }
     } with {
-        loop on :action [h=undo] {
+        loop on @undo :action {
             set done = done - 1
             apply(hist@done, false)
             buttons()
             iup.update(cnv)
         }
     } with {
-        loop on :action [h=redo] {
+        loop on @redo :action {
             apply(hist@done, true)
             set done = done + 1
             buttons()
