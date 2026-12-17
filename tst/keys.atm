@@ -9,9 +9,9 @@ iup.set(lst, "2", "two")
 pin dlg = iup.new(:dialog, [handlename="dlg", iup.new(:hbox, [txt, lst, cnv])])
 iup.show(dlg)
 
-watching :close [h=dlg] {
+watching @dlg :close {
     par {
-        loop e on :key.dn [h=txt] {
+        loop e on @txt :key.dn {
             print("dn", e.char, e.key, e.raw)
             if e.char == ('x') {
                 iup.set(txt, "ATM_K_ANY", "IGNORE")     ;; the next keys are refused
@@ -19,11 +19,11 @@ watching :close [h=dlg] {
         }
     } with {
         ;; a canvas also tells when a key is released
-        loop e on :key.up [h=cnv] {
+        loop e on @cnv :key.up {
             print("up", e.char, e.key, e.raw)
         }
     } with {
-        loop e on :action [h=lst] {
+        loop e on @lst :action {
             print("item", e.item, e.text, e.state)
         }
     }

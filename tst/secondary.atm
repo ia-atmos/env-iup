@@ -17,9 +17,9 @@ pin dlg = iup.new(:dialog, [title="Secondary", handlename="dlg", but])
 iup.show(dlg)
 
 par :any {
-    watching :close [h=dlg] {
+    watching @dlg :close {
         var n = 0
-        loop on :action [h=but] {
+        loop on @but :action {
             set n = n + 1
             print("click", n)
         }
