@@ -165,7 +165,7 @@ par {
         iup.draw(cnv, :end)
     }
 } with {
-    loop e on @cnv :mouse.button.dn -> filter \{ it.button == :left } {
+    loop e on @cnv :mouse.button.dn [button=:left] {
         vector.insert(circles, [x=e.x, y=e.y, r=20])
         iup.update(cnv)
     }
@@ -181,9 +181,9 @@ loses the focus:
 ```
 task Cell (id, h) {
     loop {
-        await @h :mouse.button.dn -> filter \{ (it.button == :left) && it.status.double }
+        await @h :mouse.button.dn [button=:left, status=[double=true]]
         <...>                               ;; edit the formula
-        await @h :focus -> filter \{ !it.focus }
+        await @h :focus [focus=false]
         <...>                               ;; the new formula
     }
 }
