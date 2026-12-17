@@ -7,33 +7,34 @@ repository, as rules to follow in new code. Each rule has the item of
 
 ## In a program
 
-### A condition that only filters an event goes in the pattern (#22)
+### A field that only filters an event goes in the pattern (#22, #35)
 
-The loop does not wake for the events it would discard.
-
-```
-;; before
-loop e on :mouse.button.dn [h=cnv] {
-    if e.button == :left {
-        <...>
-    }
-}
-
-;; after
-loop e on :mouse.button.dn [h=cnv] until (e.button == :left) {
-    <...>
-}
-```
-
-The predicate names the event by the variable of the loop (`e`, not
-`it`), since lang `9d4561a`. It does not apply when the condition needs something computed inside
-the body. A predicate with more than one term goes in parentheses
-(#20):
+The loop does not wake for the events it would discard. A field that is
+compared with a value is written in the pattern, `[f=v]`, also nested;
+a pipe `-> filter` is only for a condition that is computed (the
+author, 2026-12-17):
 
 ```
-loop e on :mouse.button.dn until ((e.button == :left) && e.status.double) {
-    <...>
-}
+;; not
+await @h :mouse.button.dn -> filter \{ (it.button == :left) && it.status.double }
+await @h :focus -> filter \{ !it.focus }
+
+;; but
+await @h :mouse.button.dn [button=:left, status=[double=true]]
+await @h :focus [focus=false]
+
+;; a computed condition stays a filter
+await :cell -> filter \{ deps@(it.id) }
+```
+
+### An event is awaited at its control (#34)
+
+```
+;; not
+loop on :action [h=but] { <...> }
+
+;; but
+loop on @but :action { <...> }
 ```
 
 ### Exclusive cases go in an `ifs` (#22)
