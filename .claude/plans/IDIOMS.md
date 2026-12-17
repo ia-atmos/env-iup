@@ -10,9 +10,10 @@ repository, as rules to follow in new code. Each rule has the item of
 ### A field that only filters an event goes in the pattern (#22, #35)
 
 The loop does not wake for the events it would discard. A field that is
-compared with a value is written in the pattern, `[f=v]`, also nested;
-a pipe `-> filter` is only for a condition that is computed (the
-author, 2026-12-17):
+compared with a value is written in the pattern, as a constant table,
+`&[f=v]`, also nested (the inner tables are constant with it); a pipe
+`-> filter` is only for a condition that is computed (the author,
+2026-12-17):
 
 ```
 ;; not
@@ -20,8 +21,8 @@ await @h :mouse.button.dn -> filter \{ (it.button == :left) && it.status.double 
 await @h :focus -> filter \{ !it.focus }
 
 ;; but
-await @h :mouse.button.dn [button=:left, status=[double=true]]
-await @h :focus [focus=false]
+await @h :mouse.button.dn &[button=:left, status=[double=true]]
+await @h :focus &[focus=false]
 
 ;; a computed condition stays a filter
 await :cell -> filter \{ deps@(it.id) }

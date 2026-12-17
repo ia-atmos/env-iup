@@ -45,7 +45,7 @@ below; the sections refer to it.
 | #32 | The names of the keys, atmos-envs#23 (the author): only `key`, no `code`; meaning first, place second (`:1.Keypad`, `:Return.Keypad`) | done: `[h, char, key, raw]`, the common names of atmos-envs#23 (lang e1be3759); keypad always nil (IUP does not tell it apart); pushed with the word of atmos (2026-12-10) |
 | #33 | An intermittent failure of the suite: two single runs (2026-12-10, one plain, one asan) had 15/16, the test not recorded; 6 further runs passed | open: watch which test, from the next failure |
 | #34 | The events at their controls (lang a18129be, natives as places) | done (c26d075..ead8dc2): the author chose B (2026-12-17), the event only at its control; the cells as a pool of tasks, one per cell. env-uv's `tst/pair/iup-echo.atm` uses the old patterns (`:close [h=dlg]`): reported to atmos |
-| #35 | The author (2026-12-17): (1) why not await at the pool of the cells; (2) a field of the event in the pattern, not in a `filter` | (2) done: `[button=:left, status=[double=true]]`, `[focus=false]`, IDIOMS; (1) answered: the event goes to the control, a native that the pool does not hold, so `:any @cells` does not see it |
+| #35 | The author (2026-12-17): (1) why not await at the pool of the cells; (2) a field of the event in the pattern, not in a `filter` | (2) done: `&[button=:left, status=[double=true]]`, `&[focus=false]` (the author: a constant table), IDIOMS; (1) answered: the event goes to the control, a native that the pool does not hold, so `:any @cells` does not see it; the author: keep the tasks, no proposal |
 
 ## A. Decisions waiting for the author
 
