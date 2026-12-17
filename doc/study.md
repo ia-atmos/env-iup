@@ -66,7 +66,7 @@ comes from the model is smaller, and is in the next sections.
 
 **The life of the program.** In C the program lives while
 `IupMainLoop` runs, and what a callback may touch is everything, always.
-In Atmos the program is `watching :close [h=dlg] { ... }`: the
+In Atmos the program is `watching @dlg :close { ... }`: the
 reactions exist while the dialog does, and what belongs to them is
 declared inside. In the counter this is the whole difference: `n` is a
 local of the block.
@@ -90,7 +90,7 @@ In Atmos it is one sequence in one place:
 
 ```
 iup.popup(menu)
-val x = await <:action [h=item] || :popup [h=menu]>
+val x = await <@item :action || @menu :popup>
 if x.tag == :action {
     await adjust(c)
 }

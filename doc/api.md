@@ -81,7 +81,7 @@ once: it is shown when the program ends its reaction, and the event
 
 ```
 iup.popup(menu)
-val e = await <:action [h=item] || :popup [h=menu]>
+val e = await <@item :action || @menu :popup>
 if e ?? :action {
     ;; the item was chosen
 }
@@ -109,7 +109,7 @@ style are attributes of the canvas (`DRAWCOLOR`, `DRAWSTYLE`,
 A canvas is drawn in the reaction to its `:action`:
 
 ```
-loop on :action [h=cnv] {
+loop on @cnv :action {
     iup.draw(cnv, :begin)
     iup.set(cnv, "DRAWCOLOR", "255 0 0")
     iup.set(cnv, "DRAWSTYLE", "FILL")
@@ -122,7 +122,12 @@ loop on :action [h=cnv] {
 
 A callback of a control is an event: a table with the tag of the
 callback and the handle of the control in the field `h`. The callbacks
-are set in every control that `iup.new` creates.
+are set in every control that `iup.new` creates. The event goes to its
+control, as a place, and only there (`atm_emit_to`): it is awaited at
+the handle, `await @but :action`, and not by a pattern on `h`. A
+control that is never awaited needs no handle in the program; one that
+is must have one. To react to many controls, a task per control in a
+pool awaits at its own (the cells of `exs/7guis/cells.atm`).
 
 | Event | Callback of IUP | |
 |-------|-----------------|-|
@@ -139,12 +144,12 @@ are set in every control that `iup.new` creates.
 | `:popup [h]` | | A popup was closed |
 
 ```
-await :action [h=but]           ;; this button
-loop e on :mouse.button.dn [h=cnv] {   ;; the mouse on this canvas
+await @but :action           ;; this button
+loop e on @cnv :mouse.button.dn {   ;; the mouse on this canvas
     print(e.x, e.y)
 }
-loop e on :focus {              ;; any control
-    print(iup.get(e.h, "HANDLENAME"), e.focus)
+loop e on @txt :focus {         ;; this field
+    print(e.focus)
 }
 ```
 
@@ -154,7 +159,7 @@ for the keys that are down, `left`, `middle`, and `right` for the
 buttons that are down, and `double` for a double click:
 
 ```
-loop e on :mouse.button.dn [h=cnv] {
+loop e on @cnv :mouse.button.dn {
     if e.status.double {
         ;; a double click
     }
@@ -176,7 +181,7 @@ attribute of the control with the name of the callback and the prefix
 
 ```
 iup.set(dlg, "ATM_CLOSE_CB", "IGNORE")      ;; the dialog does not close
-await :close [h=dlg]                        ;; the user tried
+await @dlg :close                        ;; the user tried
 ```
 
 The values are `DEFAULT` (when not set), `IGNORE`, `CONTINUE`, and
@@ -218,7 +223,7 @@ Another environment may follow it in the same program, such as
 
 The program terminates when its main chunk terminates, and not when
 the last dialog is closed: a program normally ends with a
-`watching :close [h=dlg] { ... }`.
+`watching @dlg :close { ... }`.
 
 ## Tests in the program
 
@@ -228,7 +233,7 @@ flag of its C. Then a dialog is created and not shown (`iup.show` maps
 it, so its controls exist and their attributes work), a popup is not
 shown, and the runtime runs no loop of the environment: the time and the
 events come from the test, as the time (`emit @:global (100ms)`) or the
-end of a popup (`emit :popup [h=menu]`). The test drives the program
+end of a popup (`emit @menu :popup`). The test drives the program
 by emitting the events of IUP itself, with no script. What a test cannot
 emit is in `iup.test`: `iup.test.shot(path)` saves the screen.
 `iup.testing()` tells whether the program runs under `--test`.
@@ -236,7 +241,7 @@ emit is in `iup.test`: `iup.test.shot(path)` saves the screen.
 ```
 test {
     spawn Counter()
-    emit :action [h=but]
+    emit @but :action
     print(iup.get(txt, "VALUE"))
     emit @:global (100ms)       ;; the time, from the test
 }

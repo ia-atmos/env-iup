@@ -19,8 +19,8 @@ pin dlg = iup.new(:dialog, [
 
 iup.show(dlg)
 
-watching :close [h=dlg] {
-    loop on :action [h=but] {
+watching @dlg :close {
+    loop on @but :action {
         iup.set(txt, "VALUE", to.number(iup.get(txt, "VALUE")) + 1)
     }
 }

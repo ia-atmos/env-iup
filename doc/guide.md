@@ -50,9 +50,9 @@ In IUP, a control calls a function when something happens to it. Here
 it emits an event, and the program awaits it:
 
 ```
-watching :close [h=dlg] {
+watching @dlg :close {
     var n = 0
-    loop on :action [h=but] {
+    loop on @but :action {
         set n = n + 1
         iup.set(txt, "VALUE", n)
     }
@@ -69,16 +69,16 @@ The reactions that are independent go in the branches of a `par`. In
 the temperature converter, each field converts to the other:
 
 ```
-watching :close [h=dlg] {
+watching @dlg :close {
     par {
-        loop on :value [h=tc] {
+        loop on @tc :value {
             val c = to.number(iup.get(tc, "VALUE"))
             if c {
                 iup.set(tf, "VALUE", to.stringf("%g", c*(9/5) + 32))
             }
         }
     } with {
-        loop on :value [h=tf] {
+        loop on @tf :value {
             val f = to.number(iup.get(tf, "VALUE"))
             if f {
                 iup.set(tc, "VALUE", to.stringf("%g", (f-32) * (5/9)))
@@ -105,12 +105,12 @@ par {
         }
     }
 } with {
-    loop on :value [h=sld] {
+    loop on @sld :value {
         set duration = to.number(iup.get(sld, "VALUE")) * 1s
         show()
     }
 } with {
-    loop on :action [h=rst] {
+    loop on @rst :action {
         set elapsed = 0
         show()
     }
@@ -130,8 +130,8 @@ task adjust (c) {
     iup.set(sld, "VALUE", c.d)
     iup.set(dlg, "ACTIVE", false)       ;; holds the main dialog
     iup.show(adj)
-    watching :close [h=adj] {
-        loop on :value [h=sld] {
+    watching @adj :close {
+        loop on @sld :value {
             set c.d = math.floor(to.number(iup.get(sld, "VALUE")))
             iup.update(cnv)
         }
@@ -139,7 +139,7 @@ task adjust (c) {
     iup.set(dlg, "ACTIVE", true)
 }
 
-loop e on :mouse.button.dn [h=cnv] {
+loop e on @cnv :mouse.button.dn {
     ...
     await adjust(c)                     ;; until the dialog closes
     ...
@@ -157,7 +157,7 @@ with `iup.update` when that changes:
 
 ```
 par {
-    loop on :action [h=cnv] {
+    loop on @cnv :action {
         iup.draw(cnv, :begin)
         loop _,c in circles {
             iup.draw(cnv, :arc, c.x-c.r, c.y-c.r, c.x+c.r, c.y+c.r)
@@ -165,7 +165,7 @@ par {
         iup.draw(cnv, :end)
     }
 } with {
-    loop e on :mouse.button.dn [h=cnv] -> filter \{ it.button == :left } {
+    loop e on @cnv :mouse.button.dn -> filter \{ it.button == :left } {
         vector.insert(circles, [x=e.x, y=e.y, r=20])
         iup.update(cnv)
     }
@@ -174,9 +174,23 @@ par {
 
 ## Many tasks
 
-In the cells, each formula is a task in a pool. It computes its value,
-tells the others that it changed, and awaits a change in a cell that it
-reads:
+In the cells, each cell is a task in a pool, which awaits the events
+of its own control: a double click edits the formula, until the cell
+loses the focus:
+
+```
+task Cell (id, h) {
+    loop {
+        await @h :mouse.button.dn -> filter \{ (it.button == :left) && it.status.double }
+        <...>                               ;; edit the formula
+        await @h :focus -> filter \{ !it.focus }
+        <...>                               ;; the new formula
+    }
+}
+```
+
+Each formula is also a task in a pool. It computes its value, tells the
+others that it changed, and awaits a change in a cell that it reads:
 
 ```
 task Formula (id, src) {
