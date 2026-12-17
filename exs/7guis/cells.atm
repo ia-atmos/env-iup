@@ -6,8 +6,9 @@
 ;; its formula, until the cell loses the focus; the others show their
 ;; values. A change propagates to the cells that depend on it.
 ;;
-;; Each formula is a task: it computes its value, tells that it changed,
-;; and awaits a change in a cell that it reads.
+;; Each cell is a task in a pool, which awaits the events of its own
+;; control. Each formula is a task: it computes its value, tells that it
+;; changed, and awaits a change in a cell that it reads.
 
 import data
 import to
@@ -18,8 +19,7 @@ pin vals = []           ;; id -> the value: a number, a text, or nil
 pin hs   = []           ;; id -> the control
 var focus = nil         ;; the id of the cell that is edited
 
-;; The id of a cell is a tag, `:B3`: its text names its control, and is
-;; the attribute `CELL` of the control.
+;; The id of a cell is a tag, `:B3`: its text names its control.
 func cell_id (col, row) {
     to.tag(to.stringf("%c%d", 65+col, row), :name)
 }
@@ -166,6 +166,38 @@ task Formula (id, src) {
     }
 }
 
+pin ts  = tasks()       ;; the formulas
+pin run = []            ;; id -> the task of its formula
+
+;; A cell: a double click edits its formula, until it loses the focus.
+task Cell (id, h) {
+    loop {
+        await @h :mouse.button.dn -> filter \{ (it.button == :left) && it.status.double }
+        set focus = id
+        iup.set(h, "READONLY", false)
+        iup.set(h, "VALUE", srcs@id || "")
+        await @h :focus -> filter \{ !it.focus }
+        set focus = nil
+        iup.set(h, "READONLY", true)
+        val src = iup.get(h, "VALUE") || ""
+        if src !? (srcs@id || "") {
+            set srcs@id = src
+            if run@id != nil {
+                abort run@id
+                set run@id = nil
+            }
+            if src@0 == ('=') {
+                set run@id = spawn @ts Formula(id, data.copy(src@(1, #)))
+            } else {
+                set vals@id = to.number(src) || (if #src == 0 => nil => src)
+                emit @:global :cell [id=id]
+            }
+        }
+        show(id)
+    }
+}
+
+pin cells = tasks()     ;; the cells
 pin kids = [iup.new(:label, [title=""])]
 loop c in 26 {
     vector.insert(kids, iup.new(:label, [title=to.stringf("%c", 65+c)]))
@@ -174,9 +206,9 @@ loop r in 100 {
     vector.insert(kids, iup.new(:label, [title=r]))
     loop c in 26 {
         val id = cell_id(c, r)
-        val name = to.string(id, true)
-        set hs@id = iup.new(:text, [size=40, readonly=true, cell=name, handlename=name])
+        set hs@id = iup.new(:text, [size=40, readonly=true, handlename=to.string(id, true)])
         vector.insert(kids, hs@id)
+        spawn @cells Cell(id, hs@id)
     }
 }
 set kids.numdiv    = 27
@@ -191,45 +223,4 @@ pin dlg = iup.new(:dialog, [
 ])
 iup.show(dlg)
 
-pin ts  = tasks()       ;; the formulas
-pin run = []            ;; id -> the task of its formula
-
-watching :close [h=dlg] {
-    par {
-        ;; a double click edits the formula of a cell
-        loop e on :mouse.button.dn -> filter \{ (it.button == :left) && it.status.double } {
-            val cell = iup.get(e.h, "CELL")
-            if cell {
-                val id = to.tag(cell, :name)
-                set focus = id
-                iup.set(e.h, "READONLY", false)
-                iup.set(e.h, "VALUE", srcs@id || "")
-            }
-        }
-    } with {
-        ;; the edition ends when the cell loses the focus
-        loop e on :focus {
-            val cell = iup.get(e.h, "CELL")
-            val id = cell && to.tag(cell, :name)
-            if id && !e.focus && (id == focus) {
-                set focus = nil
-                iup.set(e.h, "READONLY", true)
-                val src = iup.get(e.h, "VALUE") || ""
-                if src !? (srcs@id || "") {
-                    set srcs@id = src
-                    if run@id != nil {
-                        abort run@id
-                        set run@id = nil
-                    }
-                    if src@0 == ('=') {
-                        set run@id = spawn @ts Formula(id, data.copy(src@(1, #)))
-                    } else {
-                        set vals@id = to.number(src) || (if #src == 0 => nil => src)
-                        emit :cell [id=id]
-                    }
-                }
-                show(id)
-            }
-        }
-    }
-}
+await @dlg :close
