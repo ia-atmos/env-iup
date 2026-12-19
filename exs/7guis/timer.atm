@@ -28,15 +28,15 @@ var elapsed  = 0        ;; both in microseconds
 var duration = 15s
 
 func show () {
-    iup.set(lbl, "TITLE", to.stringf("%.1fs", elapsed/1s))
-    iup.set(bar, "VALUE", if duration > 0 => elapsed/duration => 1)
+    iup.set(lbl, :title, to.stringf("%.1fs", elapsed/1s))
+    iup.set(bar, :value, if duration > 0 => elapsed/duration => 1)
 }
 
 watching @dlg :close {
     par {
         ;; the duration: the phase `::stopped::` awaits it to go on
         loop on @sld :value {
-            set duration = to.number(iup.get(sld, "VALUE")) * 1s
+            set duration = to.number(iup.get(sld, :value)) * 1s
             show()
             emit :duration
         }

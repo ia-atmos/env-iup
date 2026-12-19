@@ -15,8 +15,8 @@ iup.show(dlg)
 
 watching @dlg :close {
     loop on @but :action {
-        iup.set(txt, "VALUE", to.number(iup.get(txt, "VALUE")) + 1)
-        print("count", iup.get(txt, "VALUE"))
+        iup.set(txt, :value, to.number(iup.get(txt, :value)) + 1)
+        print("count", iup.get(txt, :value))
     }
 }
 print "closed"

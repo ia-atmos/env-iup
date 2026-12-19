@@ -37,12 +37,12 @@ iup.show(dlg)
 watching @dlg :close {
     par {
         loop on @but :action {
-            iup.set(txt, "VALUE", to.number(iup.get(txt, "VALUE")) + 1)
+            iup.set(txt, :value, to.number(iup.get(txt, :value)) + 1)
         }
     } with {
         pin c = await uv.tcp.connect(ip, port)
         loop on 1s {
-            await uv.stream.write(c, "count " ++ iup.get(txt, "VALUE") ++ "\n")
+            await uv.stream.write(c, "count " ++ iup.get(txt, :value) ++ "\n")
             val line = await uv.stream.line(c)
             print("echo", line)
         }

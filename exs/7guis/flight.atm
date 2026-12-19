@@ -32,9 +32,9 @@ func date (s) {
 }
 
 pin cmb = iup.new(:list, &[dropdown=true, size=90, handlename="cmb"])
-iup.set(cmb, "1", "one-way flight")
-iup.set(cmb, "2", "return flight")
-iup.set(cmb, "VALUE", 1)
+iup.set(cmb, :1, "one-way flight")
+iup.set(cmb, :2, "return flight")
+iup.set(cmb, :value, 1)
 
 pin t1  = iup.new(:text,   [value="27.03.2014", size=90, handlename="t1"])
 pin t2  = iup.new(:text,   [value="27.03.2014", size=90, handlename="t2"])
@@ -59,14 +59,14 @@ iup.show(dlg)
 
 ;; Shows the constraints in the controls.
 func update () {
-    val ret = is.deep(iup.get(cmb, "VALUE"), "2")
-    val d1  = date(iup.get(t1, "VALUE"))
-    val d2  = date(iup.get(t2, "VALUE"))
-    iup.set(t2, "ACTIVE", ret)
-    iup.set(t1, "BGCOLOR", if d1 => "255 255 255" => "255 0 0")
-    iup.set(t2, "BGCOLOR", if d2 || !ret => "255 255 255" => "255 0 0")
+    val ret = is.deep(iup.get(cmb, :value), "2")
+    val d1  = date(iup.get(t1, :value))
+    val d2  = date(iup.get(t2, :value))
+    iup.set(t2, :active, ret)
+    iup.set(t1, :bgcolor, if d1 => "255 255 255" => "255 0 0")
+    iup.set(t2, :bgcolor, if d2 || !ret => "255 255 255" => "255 0 0")
     val valid = d1 && (!ret || (d2 && (d2 >= d1)))
-    iup.set(but, "ACTIVE", !!valid)        ;; a boolean: nil would reset it
+    iup.set(but, :active, !!valid)        ;; a boolean: nil would reset it
 }
 
 watching @dlg :close {
@@ -77,12 +77,12 @@ watching @dlg :close {
         }
     } with {
         loop on @but :action {
-            val t = iup.get(t1, "VALUE")
-            if is.deep(iup.get(cmb, "VALUE"), "2") {
-                iup.set(msg, "TITLE", "You have booked a return flight on "
-                    ++ t ++ " and " ++ iup.get(t2, "VALUE") ++ ".")
+            val t = iup.get(t1, :value)
+            if is.deep(iup.get(cmb, :value), "2") {
+                iup.set(msg, :title, "You have booked a return flight on "
+                    ++ t ++ " and " ++ iup.get(t2, :value) ++ ".")
             } else {
-                iup.set(msg, "TITLE", "You have booked a one-way flight on "
+                iup.set(msg, :title, "You have booked a one-way flight on "
                     ++ t ++ ".")
             }
             iup.popup(box)              ;; holds the main dialog

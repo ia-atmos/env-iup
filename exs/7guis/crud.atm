@@ -43,25 +43,25 @@ iup.show(dlg)
 
 ;; The index in `db` of the selected item, or nil.
 func selected () {
-    val i = to.number(iup.get(lst, "VALUE")) || 0
+    val i = to.number(iup.get(lst, :value)) || 0
     if i > 0 => shown@(i-1) => nil
 }
 
 ;; The buttons that apply.
 func buttons () {
     val sel = (selected() != nil)
-    iup.set(bupd, "ACTIVE", sel)
-    iup.set(bdel, "ACTIVE", sel)
+    iup.set(bupd, :active, sel)
+    iup.set(bdel, :active, sel)
 }
 
 ;; Fills the list with the names that pass the filter.
 func refresh () {
-    val pre = iup.get(flt, "VALUE") || ""
-    iup.set(lst, "REMOVEITEM", "ALL")
+    val pre = iup.get(flt, :value) || ""
+    iup.set(lst, :removeitem, "ALL")
     vector.clear(shown)
     loop i,p in db {
         if (#pre == 0) || (vector.find(p.surname, pre) == 0) {
-            iup.set(lst, "APPENDITEM", p.surname ++ ", " ++ p.name)
+            iup.set(lst, :appenditem, p.surname ++ ", " ++ p.name)
             vector.insert(shown, i)
         }
     }
@@ -70,7 +70,7 @@ func refresh () {
 
 ;; The name in the two fields.
 func fields () {
-    [name = iup.get(tnam, "VALUE") || "", surname = iup.get(tsur, "VALUE") || ""]
+    [name = iup.get(tnam, :value) || "", surname = iup.get(tsur, :value) || ""]
 }
 
 watching @dlg :close {
@@ -83,8 +83,8 @@ watching @dlg :close {
         loop on @lst :value {
             val i = selected()
             if i != nil {
-                iup.set(tnam, "VALUE", db@i.name)
-                iup.set(tsur, "VALUE", db@i.surname)
+                iup.set(tnam, :value, db@i.name)
+                iup.set(tsur, :value, db@i.surname)
             }
             buttons()
         }
