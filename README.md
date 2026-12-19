@@ -21,7 +21,7 @@ iup.show(dlg)
 
 watching @dlg :close {
     loop on @but :action {
-        iup.set(txt, "VALUE", to.number(iup.get(txt, "VALUE")) + 1)
+        iup.set(txt, :value, to.number(iup.get(txt, :value)) + 1)
     }
 }
 ```
@@ -106,7 +106,7 @@ callbacks (`study/`).
 An event is emitted inside its callback, so the program reacts before
 IUP goes on. What a callback returns to IUP is set before it happens,
 in the attribute `ATM_<callback>` of the control:
-`iup.set(dlg, "ATM_CLOSE_CB", "IGNORE")` refuses to close a dialog.
+`iup.set(dlg, :atm_close_cb, "IGNORE")` refuses to close a dialog.
 
 A handle is a native value: a control with no parent is destroyed when
 its handle is released, and a dialog destroys its controls.

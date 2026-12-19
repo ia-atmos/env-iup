@@ -44,8 +44,9 @@ Errors: `invalid class`, `invalid attributes`, `invalid child`,
 
 ### `iup.set(h, name, v)`
 
-Sets an attribute of a control. The name is that of IUP, in any case
-(`"title"` is `TITLE`). The value is:
+Sets an attribute of a control. The name is that of IUP, as a tag, in
+any case (`:title` is `TITLE`), as the keys of `iup.new`; a text is also
+accepted (`"title"`). The value is:
 
 - text (bytes or a tag), as it is;
 - a number, converted to text;
@@ -63,7 +64,7 @@ have it takes it from its parent.
 
 Reads an attribute of a control: new bytes, or `nil`. A number comes
 as text: use `to.number`. Text is compared by its content with
-`is.deep`: `is.deep(iup.get(cmb, "VALUE"), "2")`.
+`is.deep`: `is.deep(iup.get(cmb, :value), "2")`.
 
 ### `iup.show(h)`, `iup.hide(h)`
 
@@ -111,8 +112,8 @@ A canvas is drawn in the reaction to its `:action`:
 ```
 loop on @cnv :action {
     iup.draw(cnv, :begin)
-    iup.set(cnv, "DRAWCOLOR", "255 0 0")
-    iup.set(cnv, "DRAWSTYLE", "FILL")
+    iup.set(cnv, :drawcolor, "255 0 0")
+    iup.set(cnv, :drawstyle, "FILL")
     iup.draw(cnv, :arc, 10, 10, 50, 50)
     iup.draw(cnv, :end)
 }
@@ -180,7 +181,7 @@ attribute of the control with the name of the callback and the prefix
 `ATM_`:
 
 ```
-iup.set(dlg, "ATM_CLOSE_CB", "IGNORE")      ;; the dialog does not close
+iup.set(dlg, :atm_close_cb, "IGNORE")      ;; the dialog does not close
 await @dlg :close                        ;; the user tried
 ```
 
@@ -242,7 +243,7 @@ emit is in `iup.test`: `iup.test.shot(path)` saves the screen.
 test {
     spawn Counter()
     emit @but :action
-    print(iup.get(txt, "VALUE"))
+    print(iup.get(txt, :value))
     emit @:global (100ms)       ;; the time, from the test
 }
 ```

@@ -147,7 +147,7 @@ the others and of what came before.
 ## What the Atmos version pays
 
 - **Attributes are strings.** A value is read with
-  `to.number(iup.get(h, "VALUE"))`, and a boolean that is `nil` resets
+  `to.number(iup.get(h, :value))`, and a boolean that is `nil` resets
   an attribute instead of setting it to `"NO"` (the flight booker
   needs `!!ok`). C has `IupGetInt` and `IupSetInt`; the binding is thin
   and does not.

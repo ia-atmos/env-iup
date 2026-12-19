@@ -54,7 +54,7 @@ watching @dlg :close {
     var n = 0
     loop on @but :action {
         set n = n + 1
-        iup.set(txt, "VALUE", n)
+        iup.set(txt, :value, n)
     }
 }
 ```
@@ -72,16 +72,16 @@ the temperature converter, each field converts to the other:
 watching @dlg :close {
     par {
         loop on @tc :value {
-            val c = to.number(iup.get(tc, "VALUE"))
+            val c = to.number(iup.get(tc, :value))
             if c {
-                iup.set(tf, "VALUE", to.stringf("%g", c*(9/5) + 32))
+                iup.set(tf, :value, to.stringf("%g", c*(9/5) + 32))
             }
         }
     } with {
         loop on @tf :value {
-            val f = to.number(iup.get(tf, "VALUE"))
+            val f = to.number(iup.get(tf, :value))
             if f {
-                iup.set(tc, "VALUE", to.stringf("%g", (f-32) * (5/9)))
+                iup.set(tc, :value, to.stringf("%g", (f-32) * (5/9)))
             }
         }
     }
@@ -106,7 +106,7 @@ par {
     }
 } with {
     loop on @sld :value {
-        set duration = to.number(iup.get(sld, "VALUE")) * 1s
+        set duration = to.number(iup.get(sld, :value)) * 1s
         show()
     }
 } with {
@@ -127,16 +127,16 @@ its diameter:
 
 ```
 task adjust (c) {
-    iup.set(sld, "VALUE", c.d)
-    iup.set(dlg, "ACTIVE", false)       ;; holds the main dialog
+    iup.set(sld, :value, c.d)
+    iup.set(dlg, :active, false)       ;; holds the main dialog
     iup.show(adj)
     watching @adj :close {
         loop on @sld :value {
-            set c.d = math.floor(to.number(iup.get(sld, "VALUE")))
+            set c.d = math.floor(to.number(iup.get(sld, :value)))
             iup.update(cnv)
         }
     }
-    iup.set(dlg, "ACTIVE", true)
+    iup.set(dlg, :active, true)
 }
 
 loop e on @cnv :mouse.button.dn {
