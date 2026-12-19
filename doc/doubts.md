@@ -34,16 +34,18 @@ Decided on the conservative side, for the author to check at the end.
 
 - What: `exs/iup-net.atm` uses env-uv, whose `env.atm` is not yet on
   lang 99c2ba4f (`A_STR` in `uva_write`).
-- Choice: the suite runs 15 of 16 until env-uv migrates; told env-uv
+- Choice: the suite ran 15 of 16 until env-uv migrated; told env-uv
   (session_011eECoeuP2uc6Uge65NF8uL).
+- Resolved: env-uv c3a7509 is on lang 99c2ba4f; `iup-net` passes, plain
+  and ASAN (16/16).
 
 ## 4. `iup-net` changed without a build
 
 - What: step 3 (IDIOMS `await-statement`) moved an `await` out of a
   `print` in `exs/iup-net.atm`, which cannot be built until env-uv
   migrates (item 3).
-- Choice: kept; the change is local and mechanical. To be run when
-  env-uv is on lang 99c2ba4f.
+- Choice: kept; the change is local and mechanical.
+- Resolved: built and passed with env-uv c3a7509.
 
 ## 5. The idioms of the local `.claude/plans/IDIOMS.md`
 
