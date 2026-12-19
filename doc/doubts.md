@@ -36,3 +36,19 @@ Decided on the conservative side, for the author to check at the end.
   lang 99c2ba4f (`A_STR` in `uva_write`).
 - Choice: the suite runs 15 of 16 until env-uv migrates; told env-uv
   (session_011eECoeuP2uc6Uge65NF8uL).
+
+## 4. `iup-net` changed without a build
+
+- What: step 3 (IDIOMS `await-statement`) moved an `await` out of a
+  `print` in `exs/iup-net.atm`, which cannot be built until env-uv
+  migrates (item 3).
+- Choice: kept; the change is local and mechanical. To be run when
+  env-uv is on lang 99c2ba4f.
+
+## 5. The idioms of the local `.claude/plans/IDIOMS.md`
+
+- What: the local file keeps the rules of this repository as they were
+  decided (some with forms of older langs, e.g. `[h=...]`); lang's
+  IDIOMS.md is the reference.
+- Choice: not rewritten; the code follows lang's IDIOMS.md
+  (`make test-idioms`: 0 hits).
