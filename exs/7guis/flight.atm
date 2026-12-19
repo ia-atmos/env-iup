@@ -31,14 +31,14 @@ func date (s) {
     y*10000 + m*100 + d
 }
 
-pin cmb = iup.new(:list, [dropdown=true, size=90, handlename="cmb"])
+pin cmb = iup.new(:list, &[dropdown=true, size=90, handlename="cmb"])
 iup.set(cmb, "1", "one-way flight")
 iup.set(cmb, "2", "return flight")
 iup.set(cmb, "VALUE", 1)
 
 pin t1  = iup.new(:text,   [value="27.03.2014", size=90, handlename="t1"])
 pin t2  = iup.new(:text,   [value="27.03.2014", size=90, handlename="t2"])
-pin but = iup.new(:button, [title="Book", size=90, handlename="but"])
+pin but = iup.new(:button, &[title="Book", size=90, handlename="but"])
 pin dlg = iup.new(:dialog, [
     title      = "Book Flight",
     margin     = "10x10",
@@ -48,7 +48,7 @@ pin dlg = iup.new(:dialog, [
 
 ;; the confirmation
 pin msg = iup.new(:label,  [title="", size=260, handlename="msg"])
-pin ok  = iup.new(:button, [title="OK", size=40, handlename="ok"])
+pin ok  = iup.new(:button, &[title="OK", size=40, handlename="ok"])
 pin box = iup.new(:dialog, [
     title      = "Booked",
     margin     = "10x10",

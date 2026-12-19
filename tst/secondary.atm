@@ -12,7 +12,7 @@ static double tst_now (void) {          // real time, in milliseconds
 ```
 
 
-pin but = iup.new(:button, [title="Count", handlename="but"])
+pin but = iup.new(:button, &[title="Count", handlename="but"])
 pin dlg = iup.new(:dialog, [title="Secondary", handlename="dlg", but])
 iup.show(dlg)
 
@@ -26,7 +26,7 @@ par :any {
     }
 } with {
     await 10min
-    print("timeout")
+    print "timeout"
 }
 ;; 100ms of the time of the primary: 100 steps of each environment. If
 ;; the step of IUP waited (10ms as a primary), they would take a second.

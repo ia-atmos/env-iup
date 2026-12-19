@@ -5,15 +5,15 @@
 
 import to
 
-pin tc = iup.new(:text, [size=50, handlename="c"])
-pin tf = iup.new(:text, [size=50, handlename="f"])
+pin tc = iup.new(:text, &[size=50, handlename="c"])
+pin tf = iup.new(:text, &[size=50, handlename="f"])
 pin dlg = iup.new(:dialog, [
     title      = "TempConv",
     margin     = "10x10",
     handlename = "dlg",
     iup.new(:hbox, [
-        tc, iup.new(:label, [title="Celsius ="]),
-        tf, iup.new(:label, [title="Fahrenheit"]),
+        tc, iup.new(:label, &[title="Celsius ="]),
+        tf, iup.new(:label, &[title="Fahrenheit"]),
         ngap=10, alignment="ACENTER",
     ]),
 ])

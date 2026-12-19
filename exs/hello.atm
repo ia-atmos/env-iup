@@ -2,7 +2,7 @@
 
 watching 5s {
     loop on 500ms {
-        print("Hello World!")
+        print "Hello World!"
     }
 }
-print("done")
+print "done"

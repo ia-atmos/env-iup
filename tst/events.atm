@@ -1,7 +1,7 @@
 ;; The events, and what a callback returns.
 
 pin txt = iup.new(:text,   [handlename="txt"])
-pin but = iup.new(:button, [title="b", handlename="but"])
+pin but = iup.new(:button, &[title="b", handlename="but"])
 pin dlg = iup.new(:dialog, [handlename="dlg", iup.new(:hbox, [txt, but])])
 iup.show(dlg)
 
@@ -12,10 +12,10 @@ print(tag(e1), e1.h == txt, iup.get(txt, "VALUE"))
 ;; the events carry the handle the program holds
 par :any {
     await @txt :action
-    print("wrong")
+    print "wrong"
 } with {
     await @but :action
-    print("action")
+    print "action"
 }
 
 ;; a close that is refused, and one that is not
@@ -28,5 +28,5 @@ print("close 2", iup.get(dlg, "VISIBLE"))
 
 ;; the time is that of the script
 await 1s
-print("1s")
+print "1s"
 await false

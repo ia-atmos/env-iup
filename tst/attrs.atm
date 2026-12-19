@@ -1,6 +1,6 @@
 ;; The attributes, the conversions of their values, and the errors.
 
-pin lbl = iup.new(:label, [title="one"])
+pin lbl = iup.new(:label, &[title="one"])
 print(type(lbl), iup.get(lbl, "TITLE"), iup.get(lbl, "title"))
 
 iup.set(lbl, "title", 10)
@@ -38,4 +38,4 @@ print(catch true { iup.show(nil) })
 ;; a control has a single parent
 pin dlg = iup.new(:dialog, [iup.new(:vbox, [lbl])])
 print(catch true { iup.new(:vbox, [lbl]) })
-print("ok")
+print "ok"

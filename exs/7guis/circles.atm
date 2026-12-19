@@ -14,9 +14,9 @@ pin hist = []           ;; the history: :new [c] or :dia [c, old, new]
 var done = 0            ;; the entries of the history that are applied
 var over = nil          ;; the circle under the mouse
 
-pin undo = iup.new(:button, [title="Undo", size=50, handlename="undo"])
-pin redo = iup.new(:button, [title="Redo", size=50, handlename="redo"])
-pin cnv  = iup.new(:canvas, [rastersize="400x250", border=true, handlename="cnv"])
+pin undo = iup.new(:button, &[title="Undo", size=50, handlename="undo"])
+pin redo = iup.new(:button, &[title="Redo", size=50, handlename="redo"])
+pin cnv  = iup.new(:canvas, &[rastersize="400x250", border=true, handlename="cnv"])
 pin dlg  = iup.new(:dialog, [
     title      = "Circle Drawer",
     margin     = "10x10",
@@ -28,11 +28,11 @@ pin dlg  = iup.new(:dialog, [
     ]),
 ])
 
-pin item = iup.new(:item, [title="Adjust diameter..", handlename="item"])
+pin item = iup.new(:item, &[title="Adjust diameter..", handlename="item"])
 pin menu = iup.new(:menu, [item])
 
-pin sld  = iup.new(:val, [min=10, max=200, size="150x15", handlename="sld"])
-pin lbl  = iup.new(:label, [title="", size=150])
+pin sld  = iup.new(:val, &[min=10, max=200, size="150x15", handlename="sld"])
+pin lbl  = iup.new(:label, &[title="", size=150])
 pin adj  = iup.new(:dialog, [
     title      = "Adjust",
     margin     = "10x10",

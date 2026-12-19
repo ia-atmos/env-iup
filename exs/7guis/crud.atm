@@ -13,24 +13,24 @@ pin db = [
 ]
 pin shown = []          ;; the indexes in `db` of the items of the list
 
-pin flt  = iup.new(:text, [size=60, handlename="flt"])
-pin lst  = iup.new(:list, [size="120x60", handlename="lst"])
-pin tnam = iup.new(:text, [size=80, handlename="name"])
-pin tsur = iup.new(:text, [size=80, handlename="surname"])
-pin bcre = iup.new(:button, [title="Create", handlename="create"])
-pin bupd = iup.new(:button, [title="Update", handlename="update"])
-pin bdel = iup.new(:button, [title="Delete", handlename="delete"])
+pin flt  = iup.new(:text, &[size=60, handlename="flt"])
+pin lst  = iup.new(:list, &[size="120x60", handlename="lst"])
+pin tnam = iup.new(:text, &[size=80, handlename="name"])
+pin tsur = iup.new(:text, &[size=80, handlename="surname"])
+pin bcre = iup.new(:button, &[title="Create", handlename="create"])
+pin bupd = iup.new(:button, &[title="Update", handlename="update"])
+pin bdel = iup.new(:button, &[title="Delete", handlename="delete"])
 pin dlg  = iup.new(:dialog, [
     title      = "CRUD",
     margin     = "10x10",
     handlename = "dlg",
     iup.new(:vbox, [
-        iup.new(:hbox, [iup.new(:label, [title="Filter prefix:"]), flt, ngap=10]),
+        iup.new(:hbox, [iup.new(:label, &[title="Filter prefix:"]), flt, ngap=10]),
         iup.new(:hbox, [
             lst,
             iup.new(:vbox, [
-                iup.new(:hbox, [iup.new(:label, [title="Name:", size=40]),    tnam]),
-                iup.new(:hbox, [iup.new(:label, [title="Surname:", size=40]), tsur]),
+                iup.new(:hbox, [iup.new(:label, &[title="Name:", size=40]),    tnam]),
+                iup.new(:hbox, [iup.new(:label, &[title="Surname:", size=40]), tsur]),
                 ngap=5,
             ]),
             ngap=10,

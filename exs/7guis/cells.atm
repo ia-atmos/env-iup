@@ -27,12 +27,12 @@ func cell_id (col, row) {
 
 ;; The functions of the formulas, over a vector of numbers.
 pin funcs = [
-    sum  = func (ns) { var r = 0 ; loop _,n in ns { set r = r + n } ; r },
-    prod = func (ns) { var r = 1 ; loop _,n in ns { set r = r * n } ; r },
-    add  = func (ns) { ns@0 + ns@1 },
-    sub  = func (ns) { ns@0 - ns@1 },
-    mul  = func (ns) { ns@0 * ns@1 },
-    div  = func (ns) { ns@0 / ns@1 },
+    sum  = \(ns) { var r = 0 ; loop _,n in ns { set r = r + n } ; r },
+    prod = \(ns) { var r = 1 ; loop _,n in ns { set r = r * n } ; r },
+    add  = \(ns) { ns@0 + ns@1 },
+    sub  = \(ns) { ns@0 - ns@1 },
+    mul  = \(ns) { ns@0 * ns@1 },
+    div  = \(ns) { ns@0 / ns@1 },
 ]
 
 ;; The classes of the bytes of a formula.
@@ -200,7 +200,7 @@ task Cell (id, h) {
 }
 
 pin cells = tasks()     ;; the cells
-pin kids = [iup.new(:label, [title=""])]
+pin kids = [iup.new(:label, &[title=""])]
 loop c in 26 {
     vector.insert(kids, iup.new(:label, [title=to.stringf("%c", 65+c)]))
 }

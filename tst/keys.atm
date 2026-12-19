@@ -1,9 +1,9 @@
 ;; The keys of a control and of a canvas, what K_ANY returns, and the
 ;; items of a list.
 
-pin txt = iup.new(:text, [size=80, handlename="txt"])
-pin cnv = iup.new(:canvas, [rastersize="80x40", handlename="cnv"])
-pin lst = iup.new(:list, [size="80x40", handlename="lst"])
+pin txt = iup.new(:text, &[size=80, handlename="txt"])
+pin cnv = iup.new(:canvas, &[rastersize="80x40", handlename="cnv"])
+pin lst = iup.new(:list, &[size="80x40", handlename="lst"])
 iup.set(lst, "1", "one")
 iup.set(lst, "2", "two")
 pin dlg = iup.new(:dialog, [handlename="dlg", iup.new(:hbox, [txt, lst, cnv])])

@@ -1,7 +1,7 @@
 ;; The life of a handle: a dialog destroys its controls, and a handle of
 ;; a destroyed control is invalid.
 
-pin lbl = iup.new(:label, [title="in"])
+pin lbl = iup.new(:label, &[title="in"])
 do {
     pin inner = iup.new(:dialog, [lbl])
     iup.show(inner)
@@ -11,14 +11,14 @@ print(catch true { iup.get(lbl, "TITLE") })
 
 ;; a control with no parent is destroyed with its handle
 do {
-    pin l = iup.new(:label, [title="alone"])
+    pin l = iup.new(:label, &[title="alone"])
     print(iup.get(l, "TITLE"))
 }
 
 ;; a control with an unpinned handle lives with its dialog
-val b = iup.new(:button, [title="b", handlename="b"])
+val b = iup.new(:button, &[title="b", handlename="b"])
 pin dlg = iup.new(:dialog, [b])
 iup.show(dlg)
 val e = await @b :action
 print(tag(e), iup.get(e.h, "TITLE"))
-print("ok")
+print "ok"
