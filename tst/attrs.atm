@@ -1,27 +1,27 @@
 ;; The attributes, the conversions of their values, and the errors.
 
 pin lbl = iup.new(:label, &[title="one"])
-print(type(lbl), iup.get(lbl, "TITLE"), iup.get(lbl, "title"))
+print(type(lbl), iup.get(lbl, :TITLE), iup.get(lbl, "title"))   ;; any case, a tag or a text
 
-iup.set(lbl, "title", 10)
-print(iup.get(lbl, "TITLE"))
-iup.set(lbl, "TITLE", 1.5)
-print(iup.get(lbl, "TITLE"))
-iup.set(lbl, "ACTIVE", false)
-print(iup.get(lbl, "ACTIVE"))
-iup.set(lbl, "ACTIVE", true)
-print(iup.get(lbl, "ACTIVE"))
+iup.set(lbl, :title, 10)
+print(iup.get(lbl, :title))
+iup.set(lbl, :title, 1.5)
+print(iup.get(lbl, :title))
+iup.set(lbl, :active, false)
+print(iup.get(lbl, :active))
+iup.set(lbl, :active, true)
+print(iup.get(lbl, :active))
 
 ;; an attribute of the program
-print(iup.get(lbl, "MINE"))
-iup.set(lbl, "MINE", "x")
-print(iup.get(lbl, "MINE"))
-iup.set(lbl, "MINE", nil)
-print(iup.get(lbl, "MINE"))
+print(iup.get(lbl, :mine))
+iup.set(lbl, :mine, "x")
+print(iup.get(lbl, :mine))
+iup.set(lbl, :mine, nil)
+print(iup.get(lbl, :mine))
 
 ;; no attributes
 pin box = iup.new(:vbox)
-print(iup.get(box, "ORIENTATION"))
+print(iup.get(box, :orientation))
 
 ;; errors
 print(catch true { iup.new(:nothing, []) })
@@ -30,9 +30,9 @@ print(catch true { iup.new(:label, 10) })
 print(catch true { iup.new(:vbox, [10]) })
 print(catch true { iup.new(:label, [lbl]) })
 print(catch true { iup.new(:label, [title=[]]) })
-print(catch true { iup.set(10, "TITLE", "x") })
+print(catch true { iup.set(10, :title, "x") })
 print(catch true { iup.set(lbl, 10, "x") })
-print(catch true { iup.get(nil, "TITLE") })
+print(catch true { iup.get(nil, :title) })
 print(catch true { iup.show(nil) })
 
 ;; a control has a single parent

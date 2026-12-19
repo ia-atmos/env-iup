@@ -4,8 +4,8 @@
 pin txt = iup.new(:text, &[size=80, handlename="txt"])
 pin cnv = iup.new(:canvas, &[rastersize="80x40", handlename="cnv"])
 pin lst = iup.new(:list, &[size="80x40", handlename="lst"])
-iup.set(lst, "1", "one")
-iup.set(lst, "2", "two")
+iup.set(lst, :1, "one")
+iup.set(lst, :2, "two")
 pin dlg = iup.new(:dialog, [handlename="dlg", iup.new(:hbox, [txt, lst, cnv])])
 iup.show(dlg)
 
@@ -14,7 +14,7 @@ watching @dlg :close {
         loop e on @txt :key.dn {
             print("dn", e.char, e.key, e.raw)
             if e.char == ('x') {
-                iup.set(txt, "ATM_K_ANY", "IGNORE")     ;; the next keys are refused
+                iup.set(txt, :atm_k_any, "IGNORE")     ;; the next keys are refused
             }
         }
     } with {

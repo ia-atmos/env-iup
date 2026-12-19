@@ -7,7 +7,7 @@ iup.show(dlg)
 
 ;; a value set by the user, at its control
 val e1 = await @txt :value
-print(tag(e1), e1.h == txt, iup.get(txt, "VALUE"))
+print(tag(e1), e1.h == txt, iup.get(txt, :value))
 
 ;; the events carry the handle the program holds
 par :any {
@@ -19,12 +19,12 @@ par :any {
 }
 
 ;; a close that is refused, and one that is not
-iup.set(dlg, "ATM_CLOSE_CB", "IGNORE")
+iup.set(dlg, :atm_close_cb, "IGNORE")
 await @dlg :close
-print("close 1", iup.get(dlg, "VISIBLE"))
-iup.set(dlg, "ATM_CLOSE_CB", nil)
+print("close 1", iup.get(dlg, :visible))
+iup.set(dlg, :atm_close_cb, nil)
 await @dlg :close
-print("close 2", iup.get(dlg, "VISIBLE"))
+print("close 2", iup.get(dlg, :visible))
 
 ;; the time is that of the script
 await 1s

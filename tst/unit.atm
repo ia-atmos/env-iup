@@ -10,16 +10,16 @@ pin dlg = iup.new(:dialog, [iup.new(:hbox, [txt, but])])
 task Counter () {
     iup.show(dlg)
     loop on @but :action {
-        iup.set(txt, "VALUE", to.number(iup.get(txt, "VALUE")) + 1)
+        iup.set(txt, :value, to.number(iup.get(txt, :value)) + 1)
     }
 }
 
 test {
     spawn Counter()
-    print("visible", iup.get(dlg, "VISIBLE"))
+    print("visible", iup.get(dlg, :visible))
     emit @but :action
     emit @but :action
-    print("count", iup.get(txt, "VALUE"))
+    print("count", iup.get(txt, :value))
     spawn {
         await 100ms
         print "100ms"
