@@ -73,9 +73,15 @@ local of the block.
 
 **The timer.** The C version needs a timer of IUP, the time of the
 last tick (`prv`), and the arithmetic of the interval. In Atmos the
-time is an event like the others (`loop dt on :clock`), in a branch
-next to the slider and the reset. The three callbacks became three
-branches of a `par`, with the same bodies.
+time is an event like the others (`loop dt on :clock`). The C version
+checks at each tick whether the time still runs; the Atmos version has
+two phases, `::running::` and `::stopped::`, and only the first awaits
+the clock (doc/timer-labels.md). A change of the duration goes on from
+the stopped phase, and a reset aborts either. Since nothing awaits the
+clock while it is stopped, the time starts to count again at the next
+tick: under the script, the Atmos version resumes two ticks of 10ms
+later than the C one, so their traces differ in one value (the gauge at
+5s), and `study/timer.out` keeps the trace of C.
 
 **The dialog of the circle drawer.** This is the clearest case. In C,
 adjusting a diameter is spread over four callbacks: the right click

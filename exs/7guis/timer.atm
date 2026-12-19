@@ -34,19 +34,29 @@ func show () {
 
 watching @dlg :close {
     par {
-        loop dt on :clock {
-            if elapsed < duration {
-                set elapsed = math.min(elapsed+dt, duration)
-                show()
-            }
-        }
-    } with {
+        ;; the duration: the phase `::stopped::` awaits it to go on
         loop on @sld :value {
             set duration = to.number(iup.get(sld, "VALUE")) * 1s
             show()
+            emit :duration
         }
     } with {
-        loop on @rst :action {
+        loop {
+            watching @rst :action {         ;; a reset starts again
+                loop {
+                    ::running::
+                    loop dt on :clock {
+                        until elapsed >= duration
+                        set elapsed = math.min(elapsed+dt, duration)
+                        show()
+                    }
+                    ::stopped::
+                    loop {
+                        await :duration
+                        until elapsed < duration
+                    }
+                }
+            }
             set elapsed = 0
             show()
         }

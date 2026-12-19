@@ -1,7 +1,8 @@
 #!/bin/sh
 # Runs the C versions of the study under the scripts of the tests of
 # their Atmos versions (`tst/7guis-<task>.script`), and compares their
-# traces with what the Atmos versions print (`tst/7guis-<task>.out`).
+# traces with what the Atmos versions print (`tst/7guis-<task>.out`), or
+# with `study/<task>.out` where the two differ on purpose (doc/study.md).
 #
 #   study/run.sh [task ...]
 #
@@ -26,7 +27,9 @@ for t in "$@"; do
     XDG_CONFIG_HOME=$PWD/tst/gtk GTK_THEME=Adwaita IUP_ATM_SCRIPT="$script" \
         timeout 60 xvfb-run -a -s "-screen 0 640x480x24" \
         sh -c '"$0" > "$1" 2>> "$2"' "out/c-$t" "out/c-$t.res" "out/c-$t.log"
-    grep -v '^exit ' "tst/7guis-$t.out" > "out/c-$t.exp"
+    exp="tst/7guis-$t.out"
+    [ -f "study/$t.out" ] && exp="study/$t.out"
+    grep -v '^exit ' "$exp" > "out/c-$t.exp"
     if diff "out/c-$t.exp" "out/c-$t.res" > "out/c-$t.diff"; then
         echo "SAME $t"
         same=$((same+1))
