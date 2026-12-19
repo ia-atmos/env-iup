@@ -10,7 +10,7 @@ written as a sequence in time:
 import to
 
 pin txt = iup.new(:text,   [value=0, readonly=true, size=60])
-pin but = iup.new(:button, [title="Count", size=60])
+pin but = iup.new(:button, &[title="Count", size=60])
 pin dlg = iup.new(:dialog, [
     title  = "Button - Counter",
     margin = "10x10",

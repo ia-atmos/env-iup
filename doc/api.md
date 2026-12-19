@@ -35,7 +35,7 @@ control:
 
 ```
 pin txt = iup.new(:text,   [value=0, readonly=true, size=60])
-pin but = iup.new(:button, [title="Count"])
+pin but = iup.new(:button, &[title="Count"])
 pin dlg = iup.new(:dialog, [title="Counter", iup.new(:hbox, [txt, but, ngap=10])])
 ```
 

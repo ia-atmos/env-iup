@@ -31,7 +31,7 @@ control like the others, and `iup.show` puts it on the screen:
 
 ```
 pin txt = iup.new(:text,   [value=0, readonly=true, size=60])
-pin but = iup.new(:button, [title="Count", size=60])
+pin but = iup.new(:button, &[title="Count", size=60])
 pin dlg = iup.new(:dialog, [
     title  = "Counter",
     margin = "10x10",
