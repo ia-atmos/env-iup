@@ -18,7 +18,7 @@ import vector
 pin srcs = []           ;; id -> what the user typed
 pin vals = []           ;; id -> the value: a number, a text, or nil
 pin hs   = []           ;; id -> the control
-var focus = nil         ;; the id of the cell that is edited
+pin cts  = []           ;; id -> the task of its cell
 
 ;; The id of a cell is a tag, `:B3`: its text names its control.
 func cell_id (col, row) {
@@ -150,7 +150,7 @@ func eval (src) {
 
 ;; Shows the value of a cell, unless the user is editing it.
 func show (id) {
-    if id != focus {
+    if !(cts@id ?? ::editing::) {
         val v = vals@id
         iup.set(hs@id, "VALUE", if v ?? :number => to.stringf("%g", v) => (v || ""))
     }
@@ -173,12 +173,13 @@ pin run = []            ;; id -> the task of its formula
 ;; A cell: a double click edits its formula, until it loses the focus.
 task Cell (id, h) {
     loop {
+        ::idle::
         await @h :mouse.button.dn &[button=:left, status=[double=true]]
-        set focus = id
+        ::editing::
         iup.set(h, "READONLY", false)
         iup.set(h, "VALUE", srcs@id || "")
         await @h :focus &[focus=false]
-        set focus = nil
+        ::saving::
         iup.set(h, "READONLY", true)
         val src = iup.get(h, "VALUE") || ""
         if !is.deep(src, srcs@id || "") {
@@ -209,7 +210,7 @@ loop r in 100 {
         val id = cell_id(c, r)
         set hs@id = iup.new(:text, [size=40, readonly=true, handlename=to.string(id, true)])
         vector.insert(kids, hs@id)
-        spawn @cells Cell(id, hs@id)
+        set cts@id = spawn @cells Cell(id, hs@id)
     }
 }
 set kids.numdiv    = 27
