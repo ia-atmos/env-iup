@@ -25,7 +25,7 @@ spawn uv.tcp.serve(srv, Echo)
 
 ;; the dialog
 pin txt = iup.new(:text,   [value=0, readonly=true, size=60, handlename="txt"])
-pin but = iup.new(:button, [title="Count", size=60, handlename="but"])
+pin but = iup.new(:button, &[title="Count", size=60, handlename="but"])
 pin dlg = iup.new(:dialog, [
     title      = "Counter",
     margin     = "10x10",
@@ -43,8 +43,9 @@ watching @dlg :close {
         pin c = await uv.tcp.connect(ip, port)
         loop on 1s {
             await uv.stream.write(c, "count " ++ iup.get(txt, "VALUE") ++ "\n")
-            print("echo", (await uv.stream.line(c)))
+            val line = await uv.stream.line(c)
+            print("echo", line)
         }
     }
 }
-print("closed")
+print "closed"
