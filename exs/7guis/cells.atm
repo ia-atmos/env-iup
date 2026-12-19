@@ -11,6 +11,7 @@
 ;; changed, and awaits a change in a cell that it reads.
 
 import data
+import is
 import to
 import vector
 
@@ -180,7 +181,7 @@ task Cell (id, h) {
         set focus = nil
         iup.set(h, "READONLY", true)
         val src = iup.get(h, "VALUE") || ""
-        if src !? (srcs@id || "") {
+        if !is.deep(src, srcs@id || "") {
             set srcs@id = src
             if run@id != nil {
                 abort run@id

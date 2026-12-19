@@ -5,6 +5,7 @@
 ;; button, and so does a return before the departure. A booking is
 ;; confirmed in a modal dialog.
 
+import is
 import math
 import to
 import vector
@@ -58,7 +59,7 @@ iup.show(dlg)
 
 ;; Shows the constraints in the controls.
 func update () {
-    val ret = (iup.get(cmb, "VALUE") ?? ("2"))
+    val ret = is.deep(iup.get(cmb, "VALUE"), "2")
     val d1  = date(iup.get(t1, "VALUE"))
     val d2  = date(iup.get(t2, "VALUE"))
     iup.set(t2, "ACTIVE", ret)
@@ -77,7 +78,7 @@ watching @dlg :close {
     } with {
         loop on @but :action {
             val t = iup.get(t1, "VALUE")
-            if iup.get(cmb, "VALUE") ?? ("2") {
+            if is.deep(iup.get(cmb, "VALUE"), "2") {
                 iup.set(msg, "TITLE", "You have booked a return flight on "
                     ++ t ++ " and " ++ iup.get(t2, "VALUE") ++ ".")
             } else {
