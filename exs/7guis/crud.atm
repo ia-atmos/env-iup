@@ -3,7 +3,6 @@
 ;; create a name from the two fields, and update or delete the selected
 ;; one, and are only enabled when they apply.
 
-import to
 import vector
 
 pin db = [
@@ -43,8 +42,8 @@ iup.show(dlg)
 
 ;; The index in `db` of the selected item, or nil.
 func selected () {
-    val i = to.number(iup.get(lst, :value)) || 0
-    if i > 0 => shown@(i-1) => nil
+    val i = iup.get(lst, :value)
+    i && shown@(i-1)
 }
 
 ;; The buttons that apply.
