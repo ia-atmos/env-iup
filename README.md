@@ -51,7 +51,8 @@ Status: experimental. The plan is in
 
 ## Build
 
-It needs the compiler ([`ia-atmos/lang`][lang]) built in `../lang`
+It needs the compiler ([`ia-atmos/lang`][lang], at the commit of
+`lang.pin`) built in `../lang`
 (or `LANG_DIR=<dir>`), and the GTK 3 of the system (`libgtk-3-0`).
 It is for Linux on x86-64.
 
