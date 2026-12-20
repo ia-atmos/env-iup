@@ -11,9 +11,9 @@ repository, as rules to follow in new code. Each rule has the item of
 
 The loop does not wake for the events it would discard. A field that is
 compared with a value is written in the pattern, as a constant table,
-`&[f=v]`, also nested (the inner tables are constant with it); a pipe
-`-> filter` is only for a condition that is computed (the author,
-2026-12-17):
+`&[f=v]`, also nested (the inner tables are constant with it); a
+condition that is computed goes in an `until` after the pattern (the
+author, 2026-12-17; `until` since lang eacbcc57, IDIOMS await-until):
 
 ```
 ;; not
@@ -24,8 +24,8 @@ await @h :focus -> filter \{ !it.focus }
 await @h :mouse.button.dn &[button=:left, status=[double=true]]
 await @h :focus &[focus=false]
 
-;; a computed condition stays a filter
-await :cell -> filter \{ deps@(it.id) }
+;; a computed condition is an until
+await :cell until deps@(it.id)
 ```
 
 ### An event is awaited at its control (#34)

@@ -199,7 +199,7 @@ task Formula (id, src) {
         set vals@id = v
         show(id)
         emit @:global :cell [id=id]
-        await :cell -> filter \{ deps@(it.id) }
+        await :cell until deps@(it.id)
     }
 }
 ```

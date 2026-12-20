@@ -63,8 +63,8 @@ have it takes it from its parent.
 ### `iup.get(h, name)`
 
 Reads an attribute of a control: new bytes, or `nil`. A number comes
-as text: use `to.number`. Text is compared by its content with
-`is.deep`: `is.deep(iup.get(cmb, :value), "2")`.
+as text: use `to.number`. Text is compared by its content with `??`:
+`iup.get(cmb, :value) ?? ("2")`.
 
 ### `iup.show(h)`, `iup.hide(h)`
 

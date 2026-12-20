@@ -11,7 +11,6 @@
 ;; changed, and awaits a change in a cell that it reads.
 
 import data
-import is
 import to
 import vector
 
@@ -163,7 +162,7 @@ task Formula (id, src) {
         set vals@id = v
         show(id)
         emit @:global :cell [id=id]
-        await :cell -> filter \{ deps@(it.id) }
+        await :cell until deps@(it.id)
     }
 }
 
@@ -182,7 +181,7 @@ task Cell (id, h) {
         ::saving::
         iup.set(h, :readonly, true)
         val src = iup.get(h, :value) || ""
-        if !is.deep(src, srcs@id || "") {
+        if src !? (srcs@id || "") {
             set srcs@id = src
             if run@id != nil {
                 abort run@id
