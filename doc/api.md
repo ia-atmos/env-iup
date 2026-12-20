@@ -62,9 +62,12 @@ have it takes it from its parent.
 
 ### `iup.get(h, name)`
 
-Reads an attribute of a control: new bytes, or `nil`. A number comes
+Reads an attribute of a control: new bytes, or `nil`. The `:value` of
+a list of one choice (not `multiple`, no `editbox`) is the index of the
+selected item, from 1, as a number, or `nil` for none (the author,
+2026-12-20), and `iup.set(lst, :value, n)` selects the item `n`. A number comes
 as text: use `to.number`. Text is compared by its content with `??`:
-`iup.get(cmb, :value) ?? ("2")`.
+`iup.get(txt, :value) ?? ("2")`.
 
 ### `iup.show(h)`, `iup.hide(h)`
 
@@ -136,7 +139,7 @@ pool awaits at its own (the cells of `exs/7guis/cells.atm`).
 | `:action [h,text,item,state]` | `ACTION` of a list | An item (from 1, its `text` as bytes) was selected (`state` is `true`) or unselected |
 | `:key.dn [h,char,key,raw]` | `K_ANY` | A key was pressed in a control, as in every graphical environment (atmos-envs#23): `char` is the byte of a printable ASCII key, in lowercase (`'a'`, `'1'`, `'+'`, `' '`), and `'\n'`, `'\t'` for Enter and Tab; `key` is the tag of a key with no char (`:Escape`, `:Backspace`, `:Delete`, `:Insert`, `:Home`, `:End`, `:Menu`, `:PrintScreen`, `:Pause`, `:Page.Up`, `:Arrow.Left`, `:Lock.Caps`, `:Function.1`, `:Ctrl.Left`, `:Shift.Right`, `:Alt.Left`), and of Enter, Space and Tab, which have both; for any other key with a char, `key` is the char itself (`'a'` gives `char='a'` and `key='a'`). `keypad` would be true for a key of the keypad, but IUP does not tell it apart: its keys come as the main ones, and `keypad` is always nil. `raw` is the code of the key in IUP (`K_*` of `iupkey.h`, the keysym of X), with no bits of Shift, Ctrl, Alt: always set, and not portable. A key that is not ASCII has only `raw`; Meta has no code in IUP |
 | `:key.up [h,char,key,raw]` | `KEYPRESS_CB` | A key was released; IUP only tells it for a canvas |
-| `:value [h]` | `VALUECHANGED_CB` | The user changed a text, a list, a slider |
+| `:value [h]` | `VALUECHANGED_CB` | The user changed a text, a list, a slider; a list of one choice also gives `value`, the index of its item, as `iup.get` |
 | `:close [h]` | `CLOSE_CB` | The user closed a dialog |
 | `:mouse.button.dn [h,x,y,button,status]` | `BUTTON_CB` | A button of the mouse (`button` is `:left`, `:middle`, or `:right`) was pressed on a canvas |
 | `:mouse.button.up [h,x,y,button,status]` | `BUTTON_CB` | The same, released |
