@@ -22,7 +22,9 @@ Decided on the conservative side, for the author to check at the end.
 
 - What: with phases (doc/timer-labels.md), nothing awaits the clock
   while the timer is stopped, and the runtime counts no time then; the
-  time of the round in which it resumes is lost (20ms of the script).
+  time of the round in which it resumes is lost (10ms of the script;
+20ms, and 30ms in 1 of 8 runs under ASAN, before the script was made
+to advance only inside a sleep of the primary).
 - Options: (a) accept it and update the trace; (b) keep a `:clock`
   awaited in the stopped phase, which is the poll the review removes.
 - Choice: (a); `tst/7guis-timer.out` changed in one value, and the study

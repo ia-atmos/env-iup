@@ -79,7 +79,7 @@ two phases, `::running::` and `::stopped::`, and only the first awaits
 the clock (doc/timer-labels.md). A change of the duration goes on from
 the stopped phase, and a reset aborts either. Since nothing awaits the
 clock while it is stopped, the time starts to count again at the next
-tick: under the script, the Atmos version resumes two ticks of 10ms
+tick: under the script, the Atmos version resumes one tick of 10ms
 later than the C one, so their traces differ in one value (the gauge at
 5s), and `study/timer.out` keeps the trace of C.
 
@@ -120,7 +120,7 @@ task Formula (id, src) {
         set vals@id = v
         show(id)
         emit @:global :cell [id=id]
-        await :cell -> filter \{ deps@(it.id) }
+        await :cell until deps@(it.id)
     }
 }
 ```

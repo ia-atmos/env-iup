@@ -46,6 +46,6 @@ gauge.
 
 Difference from before: nothing awaits the clock in `::stopped::`, so the
 time of the round in which the timer resumes is not counted. Under the
-script of the test, the gauge at 5s reads 0.6633 instead of 0.6667 (20ms of
+script of the test, the gauge at 5s reads 0.6650 instead of 0.6667 (10ms of
 virtual time); the C version of the study keeps the old trace
 (`study/timer.out`).
