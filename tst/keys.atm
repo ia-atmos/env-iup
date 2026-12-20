@@ -26,5 +26,10 @@ watching @dlg :close {
         loop e on @lst :action {
             print("item", e.item, e.text, e.state)
         }
+    } with {
+        ;; the value of a list of one choice is the index of the item
+        loop e on @lst :value {
+            print("value", e.value, iup.get(lst, :value))
+        }
     }
 }

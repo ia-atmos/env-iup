@@ -6,6 +6,8 @@ dn	99	99	99
 txt.VALUE = abx
 up	10	:Enter	13
 item	1	one	true
+value	1	1
 item	1	one	false
 item	2	two	true
+value	2	2
 exit 0
