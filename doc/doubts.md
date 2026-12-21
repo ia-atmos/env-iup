@@ -73,3 +73,4 @@ to advance only inside a sleep of the primary).
   rule "the tag is born where the word enters" holds there, and that is
   where it is converted, once. The guard stays because `to.tag` raises on
   an empty word (the author, "Restringir", 2026-12-10).
+- Confirmed by the author (2026-12-21): "Fica como está".
