@@ -16,7 +16,7 @@ compared with it so as not to overwrite the text that the user edits.
 | `::saving::` | (none: the formula is stored, a formula task is spawned or the value emitted) | `::idle::` |
 
 `show(id)` reads the phase of the cell instead of the variable:
-`cts@id ?? ::editing::`.
+`cts[id] ?? ::editing::`.
 
 ## Skeleton
 

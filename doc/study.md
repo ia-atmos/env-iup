@@ -117,10 +117,10 @@ it changed, and awaits a change in what it reads:
 task Formula (id, src) {
     loop {
         val v, deps = eval(src)
-        set vals@id = v
+        set vals[id] = v
         show(id)
         emit @:global :cell [id=id]
-        await :cell until deps@(it.id)
+        await :cell until deps[it.id]
     }
 }
 ```

@@ -65,7 +65,7 @@ to advance only inside a sleep of the primary).
   and row: it is now the number `row*26 + col` (the name of the control,
   `B3`, stays a text for the scripts of the tests). Line 121 is the name
   of a function in a formula (`sum`, `add`), a word that the user types.
-- Options: (a) keep `funcs@(to.tag(name, :name))`, with its guard for
+- Options: (a) keep `funcs[to.tag(name, :name)]`, with its guard for
   an empty name; (b) keep the functions in a vector of `[name, f]` and
   search the word with `??` (a name searched in a table of names, S4).
 - Choice: (a).
