@@ -56,3 +56,20 @@ to advance only inside a sleep of the primary).
   IDIOMS.md is the reference.
 - Choice: not rewritten; the code follows lang's IDIOMS.md
   (`make test-idioms`: 0 hits).
+
+## 6. The name of a function in a formula (atmos-deep, 2026-12-21)
+
+- What: the decision of atmos-deep (lang `261221-deep-pack.md`) lists
+  `exs/7guis/cells.atm` lines 24 and 121 as names built as text and then
+  made tags. Line 24 was the id of a cell, `:B3`, built from its column
+  and row: it is now the number `row*26 + col` (the name of the control,
+  `B3`, stays a text for the scripts of the tests). Line 121 is the name
+  of a function in a formula (`sum`, `add`), a word that the user types.
+- Options: (a) keep `funcs@(to.tag(name, :name))`, with its guard for
+  an empty name; (b) keep the functions in a vector of `[name, f]` and
+  search the word with `??` (a name searched in a table of names, S4).
+- Choice: (a).
+- Why: the word comes from outside, from the text of the formula; the
+  rule "the tag is born where the word enters" holds there, and that is
+  where it is converted, once. The guard stays because `to.tag` raises on
+  an empty word (the author, "Restringir", 2026-12-10).
