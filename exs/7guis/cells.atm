@@ -29,10 +29,10 @@ func cell_id (col, row) {
 pin funcs = [
     sum  = \(ns) { var r = 0 ; loop _,n in ns { set r = r + n } ; r },
     prod = \(ns) { var r = 1 ; loop _,n in ns { set r = r * n } ; r },
-    add  = \(ns) { ns@0 + ns@1 },
-    sub  = \(ns) { ns@0 - ns@1 },
-    mul  = \(ns) { ns@0 * ns@1 },
-    div  = \(ns) { ns@0 / ns@1 },
+    add  = \(ns) { ns[0] + ns[1] },
+    sub  = \(ns) { ns[0] - ns[1] },
+    mul  = \(ns) { ns[0] * ns[1] },
+    div  = \(ns) { ns[0] / ns[1] },
 ]
 
 ;; The classes of the bytes of a formula.
@@ -50,26 +50,26 @@ func eval (src) {
     ;; The next byte that is not a blank, or nil at the end.
     val func peek () {
         loop {
-            while src@pos == (' ')
+            while src[pos] == (' ')
             set pos = pos + 1
         }
-        src@pos
+        src[pos]
     }
 
     ;; The longest piece from here with the bytes of the given class.
     val func word (class) {
         val ini = pos
         loop {
-            while class(src@pos)
+            while class(src[pos])
             set pos = pos + 1
         }
-        src@(ini, pos)
+        src[ini, pos]
     }
 
     ;; The number in a cell: an empty one is 0, and a text is an error.
     val func cell (id) {
-        set deps@id = true
-        val v = vals@id
+        set deps[id] = true
+        val v = vals[id]
         if (v != nil) && !(v ?? :number) {
             throw :Formula
         }
@@ -81,7 +81,7 @@ func eval (src) {
         if !upper(peek()) {
             throw :Formula
         }
-        val col = src@pos - ('A')
+        val col = src[pos] - ('A')
         set pos = pos + 1
         val row = to.number(word(digit))
         if (row == nil) || (row > 99) {
@@ -97,7 +97,7 @@ func eval (src) {
             val ini = pos
             set pos = pos + 1
             word(numeric)
-            val n = to.number(src@(ini, pos))
+            val n = to.number(src[ini, pos])
             if n == nil {
                 throw :Formula
             }
@@ -119,7 +119,7 @@ func eval (src) {
             return rng
         }
         val name = word(lower)
-        val f = if #name == 0 => nil => funcs@(to.tag(name, :name))
+        val f = if #name == 0 => nil => funcs[to.tag(name, :name)]
         if (f == nil) || (peek() != ('(')) {
             throw :Formula
         }
@@ -145,14 +145,14 @@ func eval (src) {
         }
         vs
     }
-    return (if ok => res@0 => "#ERR"), deps
+    return (if ok => res[0] => "#ERR"), deps
 }
 
 ;; Shows the value of a cell, unless the user is editing it.
 func show (id) {
-    if !(cts@id ?? ::editing::) {
-        val v = vals@id
-        iup.set(hs@id, :value, if v ?? :number => to.stringf("%g", v) => (v || ""))
+    if !(cts[id] ?? ::editing::) {
+        val v = vals[id]
+        iup.set(hs[id], :value, if v ?? :number => to.stringf("%g", v) => (v || ""))
     }
 }
 
@@ -160,10 +160,10 @@ func show (id) {
 task Formula (id, src) {
     loop {
         val v, deps = eval(src)
-        set vals@id = v
+        set vals[id] = v
         show(id)
         emit @:global :cell [id=id]
-        await :cell until deps@(it.id)
+        await :cell until deps[it.id]
     }
 }
 
@@ -177,21 +177,21 @@ task Cell (id, h) {
         await @h :mouse.button.dn &[button=:left, status=[double=true]]
         ::editing::
         iup.set(h, :readonly, false)
-        iup.set(h, :value, srcs@id || "")
+        iup.set(h, :value, srcs[id] || "")
         await @h :focus &[focus=false]
         ::saving::
         iup.set(h, :readonly, true)
         val src = iup.get(h, :value) || ""
-        if src !? (srcs@id || "") {
-            set srcs@id = src
-            if run@id != nil {
-                abort run@id
-                set run@id = nil
+        if src !? (srcs[id] || "") {
+            set srcs[id] = src
+            if run[id] != nil {
+                abort run[id]
+                set run[id] = nil
             }
-            if src@0 == ('=') {
-                set run@id = spawn @ts Formula(id, data.copy(src@(1, #)))
+            if src[0] == ('=') {
+                set run[id] = spawn @ts Formula(id, data.copy(src[1, #]))
             } else {
-                set vals@id = to.number(src) || (if #src == 0 => nil => src)
+                set vals[id] = to.number(src) || (if #src == 0 => nil => src)
                 emit @:global :cell [id=id]
             }
         }
@@ -208,9 +208,9 @@ loop r in 100 {
     vector.insert(kids, iup.new(:label, [title=r]))
     loop c in 26 {
         val id = cell_id(c, r)
-        set hs@id = iup.new(:text, [size=40, readonly=true, handlename=to.stringf("%c%d", 65+c, r)])
-        vector.insert(kids, hs@id)
-        set cts@id = spawn @cells Cell(id, hs@id)
+        set hs[id] = iup.new(:text, [size=40, readonly=true, handlename=to.stringf("%c%d", 65+c, r)])
+        vector.insert(kids, hs[id])
+        set cts[id] = spawn @cells Cell(id, hs[id])
     }
 }
 set kids.numdiv    = 27

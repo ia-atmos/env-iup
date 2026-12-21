@@ -15,8 +15,8 @@ func date (s) {
     if #ps != 3 {
         return nil
     }
-    val d, m, y = to.number(ps@0), to.number(ps@1), to.number(ps@2)
-    if !(d && m && y) || (#(ps@2) != 4) {
+    val d, m, y = to.number(ps[0]), to.number(ps[1]), to.number(ps[2])
+    if !(d && m && y) || (#(ps[2]) != 4) {
         return nil
     }
     if (d != math.floor(d)) || (m != math.floor(m)) || (y != math.floor(y)) {
@@ -24,7 +24,7 @@ func date (s) {
     }
     val leap = ((y%4 == 0) && (y%100 != 0)) || (y%400 == 0)
     pin days = [31, (if leap => 29 => 28), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-    if (m < 1) || (m > 12) || (d < 1) || (d > days@(m-1)) {
+    if (m < 1) || (m > 12) || (d < 1) || (d > days[m-1]) {
         return nil
     }
     y*10000 + m*100 + d

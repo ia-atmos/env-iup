@@ -158,13 +158,13 @@ watching @dlg :close {
     } with {
         loop on @undo :action {
             set done = done - 1
-            apply(hist@done, false)
+            apply(hist[done], false)
             buttons()
             iup.update(cnv)
         }
     } with {
         loop on @redo :action {
-            apply(hist@done, true)
+            apply(hist[done], true)
             set done = done + 1
             buttons()
             iup.update(cnv)

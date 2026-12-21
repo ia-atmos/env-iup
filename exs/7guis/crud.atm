@@ -43,7 +43,7 @@ iup.show(dlg)
 ;; The index in `db` of the selected item, or nil.
 func selected () {
     val i = iup.get(lst, :value)
-    i && shown@(i-1)
+    i && shown[i-1]
 }
 
 ;; The buttons that apply.
@@ -82,8 +82,8 @@ watching @dlg :close {
         loop on @lst :value {
             val i = selected()
             if i != nil {
-                iup.set(tnam, :value, db@i.name)
-                iup.set(tsur, :value, db@i.surname)
+                iup.set(tnam, :value, db[i].name)
+                iup.set(tsur, :value, db[i].surname)
             }
             buttons()
         }
@@ -96,7 +96,7 @@ watching @dlg :close {
         loop on @bupd :action {
             val i = selected()
             if i != nil {
-                set db@i = fields()
+                set db[i] = fields()
                 refresh()
             }
         }
